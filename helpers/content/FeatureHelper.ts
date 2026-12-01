@@ -12,6 +12,7 @@ import { TestSetUpData, TestData } from '../../test-data/TestDataObject';
 import { PreviewPage } from '@poms/base-pages/PreviewPage';
 import { CreatePages } from '@poms/base-pages/CreatePages';
 import { DeletePage } from '@poms/base-pages/DeletePage';
+import { NavigateToCreatedContentHelper } from '@helpers/general/NavigateToCreatedContentHelper';
 
 export interface SaveOptions
 {
@@ -45,6 +46,7 @@ export class FeatureHelper
     private readonly featureNodePage: FeatureNodePage;
     private readonly featureComparePage: FeatureComparePage;
     private readonly deletePage: DeletePage;
+    private readonly navigateToCreatedContentHelper: NavigateToCreatedContentHelper;
 
     // constructor
     constructor(
@@ -66,6 +68,7 @@ export class FeatureHelper
         this.featureNodePage = new FeatureNodePage(page, testSetUpData, testData);
         this.featureComparePage = new FeatureComparePage(page, testSetUpData, testData);
         this.deletePage = new DeletePage(page);
+        this.navigateToCreatedContentHelper = new NavigateToCreatedContentHelper(page, testSetUpData, testData);
     }
 
     // navigation method
@@ -190,67 +193,6 @@ export class FeatureHelper
         }
     }
 
-    async AddFeatureToHomePage(edited: boolean)
-    {
-        await this.page.getByRole('link', { name: 'Content', exact: true }).hover();
-        await this.page.getByRole('link', { name: 'Featured Content Campaigns' }).click();
-
-
-        await this.page.locator('#edit-field-featured-content-5-target-id').clear();
-
-        const targetTitle = edited ? this.testData.Feature.titleEdited : this.testSetUpData.contentTitleforTest.contentTitle || this.testData.Feature.title;
-
-        await this.inputFeaturedContentTarget(targetTitle);
-
-        const saveButton = this.page.getByRole('button', { name: 'Save', exact: true });
-        await expect(saveButton).toBeVisible();
-        await saveButton.click();
-        await expect(this.page.locator('.messages--status')).toBeVisible();
-
-        //When This saves will save as a draft - Does NOT matter of moderation on Feature as this is the only way it can be visible on Home Page
-        this.testSetUpData.moderationStateForTest.moderationState = this.testSetUpData.validModerationStates.draft;
-    }
-
-    async RemoveFeatureFromCampaigns(edited: boolean)
-    {
-        await this.page.getByRole('link', { name: 'Content', exact: true }).hover();
-        await this.page.getByRole('link', { name: 'Featured Content Campaigns' }).click();
-
-        const targetTitle = edited ? this.testData.Feature.titleEdited : this.testSetUpData.contentTitleforTest.contentTitle || this.testData.Feature.title;
-        if (!targetTitle.trim())
-        {
-            throw new Error('Cannot remove a feature without a title');
-        }
-
-        const targetValue = new RegExp(`^${targetTitle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?: \\(\\d+\\))?$`);
-        const fields = this.page.locator('input[id^="edit-field-featured-content-"][id$="-target-id"]');
-        const matchingFields = [];
-
-        await expect(fields.first()).toBeVisible();
-        for (const field of await fields.all())
-        {
-            if (targetValue.test(await field.inputValue()))
-            {
-                matchingFields.push(field);
-            }
-        }
-
-        if (matchingFields.length === 0)
-        {
-            throw new Error(`Feature "${targetTitle}" was not found in Featured Content Campaigns`);
-        }
-
-        for (const field of matchingFields)
-        {
-            await field.clear();
-        }
-
-        const saveButton = this.page.getByRole('button', { name: 'Save', exact: true });
-        await expect(saveButton).toBeVisible();
-        await saveButton.click();
-        await expect(this.page.locator('.messages--status')).toBeVisible();
-    }
-
     async inputFeaturedContentTarget(targetTitle: string)
     {
         await this.page.locator('#edit-field-featured-content-5-target-id').pressSequentially(targetTitle);
@@ -305,7 +247,106 @@ export class FeatureHelper
         }
     }
 
+    async AddFeatureContentCampaignsToHomePage(edited: boolean)
+    {
+        await this.page.getByRole('link', { name: 'Content', exact: true }).hover();
+        await this.page.getByRole('link', { name: 'Featured Content Campaigns' }).click();
 
 
+        await this.page.locator('#edit-field-featured-content-5-target-id').clear();
+
+        const targetTitle = edited ? this.testData.Feature.titleEdited : this.testSetUpData.contentTitleforTest.contentTitle || this.testData.Feature.title;
+
+        await this.inputFeaturedContentTarget(targetTitle);
+
+        const saveButton = this.page.getByRole('button', { name: 'Save', exact: true });
+        await expect(saveButton).toBeVisible();
+        await saveButton.click();
+        await expect(this.page.locator('.messages--status')).toBeVisible();
+
+        //When This saves will save as a draft - Does NOT matter of moderation on Feature as this is the only way it can be visible on Home Page
+        this.testSetUpData.moderationStateForTest.moderationState = this.testSetUpData.validModerationStates.draft;
+    }
+
+    // async RemoveFeatureFromCampaigns(edited: boolean)
+    // {
+    //     await this.page.getByRole('link', { name: 'Content', exact: true }).hover();
+    //     await this.page.getByRole('link', { name: 'Featured Content Campaigns' }).click();
+
+    //     const targetTitle = edited ? this.testData.Feature.titleEdited : this.testSetUpData.contentTitleforTest.contentTitle || this.testData.Feature.title;
+    //     if (!targetTitle.trim())
+    //     {
+    //         throw new Error('Cannot remove a feature without a title');
+    //     }
+
+    //     const targetValue = new RegExp(`^${targetTitle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?: \\(\\d+\\))?$`);
+    //     const fields = this.page.locator('input[id^="edit-field-featured-content-"][id$="-target-id"]');
+    //     const matchingFields = [];
+
+    //     await expect(fields.first()).toBeVisible();
+    //     for (const field of await fields.all())
+    //     {
+    //         if (targetValue.test(await field.inputValue()))
+    //         {
+    //             matchingFields.push(field);
+    //         }
+    //     }
+
+    //     if (matchingFields.length === 0)
+    //     {
+    //         throw new Error(`Feature "${targetTitle}" was not found in Featured Content Campaigns`);
+    //     }
+
+    //     for (const field of matchingFields)
+    //     {
+    //         await field.clear();
+    //     }
+
+    //     const saveButton = this.page.getByRole('button', { name: 'Save', exact: true });
+    //     await expect(saveButton).toBeVisible();
+    //     await saveButton.click();
+    //     await expect(this.page.locator('.messages--status')).toBeVisible();
+    // }
+
+
+    async AddFeatureContentDocumentsToHomePage(edited: boolean)
+    {
+        await this.page.getByRole('link', { name: 'Content', exact: true }).hover();
+        await this.page.getByRole('link', { name: 'Featured Content Documents' }).click();
+
+
+        await this.page.locator('#edit-field-featured-content-5-target-id').clear();
+
+        const targetTitle = edited ? this.testData.Feature.titleEdited : this.testSetUpData.contentTitleforTest.contentTitle || this.testData.Feature.title;
+
+        await this.inputFeaturedContentTarget(targetTitle);
+
+        const saveButton = this.page.getByRole('button', { name: 'Save', exact: true });
+        await expect(saveButton).toBeVisible();
+        await saveButton.click();
+        await expect(this.page.locator('.messages--status')).toBeVisible();
+
+        //When This saves will save as a draft - Does NOT matter of moderation on Feature as this is the only way it can be visible on Home Page
+        this.testSetUpData.moderationStateForTest.moderationState = this.testSetUpData.validModerationStates.draft;
+    }
+
+    async AddFeatureContentNewsToHomePage(edited: boolean)
+    {
+        await this.navigateToCreatedContentHelper.navigateToFeatureContentNews();
+
+        await this.page.locator('#edit-field-featured-content-5-target-id').clear();
+
+        const targetTitle = edited ? this.testData.Feature.titleEdited : this.testSetUpData.contentTitleforTest.contentTitle || this.testData.Feature.title;
+
+        await this.inputFeaturedContentTarget(targetTitle);
+
+        const saveButton = this.page.getByRole('button', { name: 'Save', exact: true });
+        await expect(saveButton).toBeVisible();
+        await saveButton.click();
+        await expect(this.page.locator('.messages--status')).toBeVisible();
+
+        //When This saves will save as a draft - Does NOT matter of moderation on Feature as this is the only way it can be visible on Home Page
+        this.testSetUpData.moderationStateForTest.moderationState = this.testSetUpData.validModerationStates.draft;
+    }
 
 }
