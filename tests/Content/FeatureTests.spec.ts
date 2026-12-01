@@ -23,16 +23,16 @@ test.describe('Feature Author Tests', { tag: ['@regression', '@feature', '@autho
     await loginHelper.loginWithValidUser();
   });
 
-  test('FEAT-Auth-TC01 - Create - Create Feature content as an "Author", perform mandatory field check and preview content', { tag: '@create' }, async ({ loginHelper, basePage, featureHelper, anonymousHelper, contentModerationHelper, navigateToCreatedContentHelper, page }) =>
+  test('FEAT-Auth-TC01.1 - Create - Create Feature content as an "Author", perform mandatory field check and preview content (Feature Content Campaigns)', { tag: '@create' }, async ({ featureHelper, anonymousHelper, loginHelper, contentModerationHelper, navigateToCreatedContentHelper, testSetUpData, page, basePage }) =>
   {
     await featureHelper.createFeature({
       preview: true,
       mandatoryFieldCheck: false,
     });
 
-    await featureHelper.AddFeatureToHomePage(false);
+    await featureHelper.AddFeatureContentCampaignsToHomePage(false);
     // searching as anon to ensure content is not viewable as draft
-    await anonymousHelper.VerifyfeatureAsAnon({ edited: false });
+    await anonymousHelper.VerifyFeatureCampaignsAsAnon({ edited: false });
 
     // log back in and naviagte to content 
     await loginHelper.loginWithValidUser();
@@ -46,23 +46,92 @@ test.describe('Feature Author Tests', { tag: ['@regression', '@feature', '@autho
       NeedsReview: true,
     });
 
-    await featureHelper.AddFeatureToHomePage(false);
+    await featureHelper.AddFeatureContentCampaignsToHomePage(false);
     // searching as anon to ensure content is not viewable as draft
-    await anonymousHelper.VerifyfeatureAsAnon({ edited: false });
+    await anonymousHelper.VerifyFeatureCampaignsAsAnon({ edited: false });
 
 
     // Ensure the page is not locked 
     // automatically logins based on above test data for each test
     await loginHelper.loginWithValidUser();
-    await basePage.clickContentLink();
-    await page.getByRole('link', { name: 'Content', exact: true }).first().hover();
-    await page.waitForTimeout(1000);
-    await page.getByRole('link', { name: 'Featured Content Campaigns' }).first().click();
+    await navigateToCreatedContentHelper.navigateToFeatureContentCampaigns();
     await page.getByRole('link', { name: 'Unlock' }).click();
     await page.getByRole('button', { name: 'Confirm break lock' }).click();
   });
 
-  test('FEAT-Auth-TC02 - Edit - Edit Feature as an "Author" and ensure it is not published', { tag: '@edit' }, async ({ featureHelper, basePage, anonymousHelper, navigateToCreatedContentHelper, contentModerationHelper, loginHelper, page }) =>
+  test('FEAT-Auth-TC01.2 - Create - Create Feature content as an "Author", perform mandatory field check and preview content (Feature Content Documents)', { tag: '@create' }, async ({ featureHelper, anonymousHelper, loginHelper, contentModerationHelper, navigateToCreatedContentHelper, testSetUpData, page, basePage }) =>
+  {
+    await featureHelper.createFeature({
+      preview: true,
+      mandatoryFieldCheck: false,
+    });
+
+    await featureHelper.AddFeatureContentDocumentsToHomePage(false);
+    // searching as anon to ensure content is not viewable as draft
+    await anonymousHelper.VerifyFeatureDocumentsAsAnon({ edited: false });
+
+    // log back in and naviagte to content 
+    await loginHelper.loginWithValidUser();
+    await navigateToCreatedContentHelper.navigateToCreatedContent({
+      active: true,
+      deleted: false
+    });
+
+    // moderating to needs review 
+    await contentModerationHelper.authorModerateContent({
+      NeedsReview: true,
+    });
+
+    await featureHelper.AddFeatureContentDocumentsToHomePage(false);
+    // searching as anon to ensure content is not viewable as draft
+    await anonymousHelper.VerifyFeatureDocumentsAsAnon({ edited: false });
+
+
+    // Ensure the page is not locked 
+    // automatically logins based on above test data for each test
+    await loginHelper.loginWithValidUser();
+    await navigateToCreatedContentHelper.navigateToFeatureContentDocuments();
+    await page.getByRole('link', { name: 'Unlock' }).click();
+    await page.getByRole('button', { name: 'Confirm break lock' }).click();
+  });
+
+  test('FEAT-Auth-TC01.3 - Create - Create Feature content as an "Author", perform mandatory field check and preview content (Feature Content Homepage News)', { tag: '@create' }, async ({ featureHelper, anonymousHelper, loginHelper, contentModerationHelper, navigateToCreatedContentHelper, testSetUpData, page, basePage }) =>
+  {
+    await featureHelper.createFeature({
+      preview: true,
+      mandatoryFieldCheck: false,
+    });
+
+    await featureHelper.AddFeatureContentNewsToHomePage(false);
+
+    // searching as anon to ensure content is not viewable as draft
+    await anonymousHelper.VerifyFeatureDocumentsNewsAsAnon({ edited: false });
+
+    // log back in and naviagte to content 
+    await loginHelper.loginWithValidUser();
+    await navigateToCreatedContentHelper.navigateToCreatedContent({
+      active: true,
+      deleted: false
+    });
+
+    // moderating to needs review 
+    await contentModerationHelper.authorModerateContent({
+      NeedsReview: true,
+    });
+
+    await featureHelper.AddFeatureContentNewsToHomePage(false);
+    // searching as anon to ensure content is not viewable as draft
+    await anonymousHelper.VerifyFeatureDocumentsNewsAsAnon({ edited: false });
+
+
+    // Ensure the page is not locked 
+    await loginHelper.loginWithValidUser();
+    await navigateToCreatedContentHelper.navigateToFeatureContentNews();
+    await page.getByRole('link', { name: 'Unlock' }).click();
+    await page.getByRole('button', { name: 'Confirm break lock' }).click();
+  });
+
+  test('FEAT-Auth-TC02.1 - Edit - Edit Feature as an "Author" and ensure it is not published (Feature Content Campaigns)', { tag: '@edit' }, async ({ featureHelper, basePage, anonymousHelper, navigateToCreatedContentHelper, contentModerationHelper, loginHelper, page }) =>
   {
     await featureHelper.createFeature({
       preview: false,
@@ -74,9 +143,9 @@ test.describe('Feature Author Tests', { tag: ['@regression', '@feature', '@autho
       preview: true
     });
 
-    await featureHelper.AddFeatureToHomePage(false);
+    await featureHelper.AddFeatureContentCampaignsToHomePage(false);
     // searching as anon to ensure content is not viewable as draft
-    await anonymousHelper.VerifyfeatureAsAnon({ edited: false });
+    await anonymousHelper.VerifyFeatureCampaignsAsAnon({ edited: false });
 
     // log back in and naviagte to content 
     await loginHelper.loginWithValidUser();
@@ -90,18 +159,95 @@ test.describe('Feature Author Tests', { tag: ['@regression', '@feature', '@autho
       NeedsReview: true,
     });
 
-    await featureHelper.AddFeatureToHomePage(false);
+    await featureHelper.AddFeatureContentCampaignsToHomePage(true);
     // searching as anon to ensure content is not viewable as draft
-    await anonymousHelper.VerifyfeatureAsAnon({ edited: false });
+    await anonymousHelper.VerifyFeatureCampaignsAsAnon({ edited: false });
 
 
     // Ensure the page is not locked 
     // automatically logins based on above test data for each test
     await loginHelper.loginWithValidUser();
-    await basePage.clickContentLink();
-    await page.getByRole('link', { name: 'Content', exact: true }).first().hover();
-    await page.waitForTimeout(1000);
-    await page.getByRole('link', { name: 'Featured Content Campaigns' }).first().click();
+    await navigateToCreatedContentHelper.navigateToFeatureContentCampaigns();
+    await page.getByRole('link', { name: 'Unlock' }).click();
+    await page.getByRole('button', { name: 'Confirm break lock' }).click();
+  });
+
+   test('FEAT-Auth-TC02.2 - Edit - Edit Feature as an "Author" and ensure it is not published (Feature Content Documents)', { tag: '@edit' }, async ({ featureHelper, basePage, anonymousHelper, navigateToCreatedContentHelper, contentModerationHelper, loginHelper, page }) =>
+  {
+    await featureHelper.createFeature({
+      preview: false,
+      mandatoryFieldCheck: false,
+    });
+
+    // edit feature
+    await featureHelper.editFeature({
+      preview: true
+    });
+
+   await featureHelper.AddFeatureContentDocumentsToHomePage(false);
+    // searching as anon to ensure content is not viewable as draft
+    await anonymousHelper.VerifyFeatureDocumentsAsAnon({ edited: false });
+
+    // log back in and naviagte to content 
+    await loginHelper.loginWithValidUser();
+    await navigateToCreatedContentHelper.navigateToCreatedContent({
+      active: true,
+      deleted: false
+    });
+
+    // moderating to needs review 
+    await contentModerationHelper.authorModerateContent({
+      NeedsReview: true,
+    });
+
+    await featureHelper.AddFeatureContentDocumentsToHomePage(true);
+    // searching as anon to ensure content is not viewable as draft
+    await anonymousHelper.VerifyFeatureDocumentsAsAnon({ edited: false });
+
+
+    // Ensure the page is not locked 
+    // automatically logins based on above test data for each test
+    await loginHelper.loginWithValidUser();
+    await navigateToCreatedContentHelper.navigateToFeatureContentDocuments();
+    await page.getByRole('link', { name: 'Unlock' }).click();
+    await page.getByRole('button', { name: 'Confirm break lock' }).click();
+  });
+
+   test('FEAT-Auth-TC02.3 - Edit - Edit Feature as an "Author" and ensure it is not published (Feature Content HomePage News)', { tag: '@edit' }, async ({ featureHelper, basePage, anonymousHelper, navigateToCreatedContentHelper, contentModerationHelper, loginHelper, page }) =>
+  {
+    await featureHelper.createFeature({
+      preview: false,
+      mandatoryFieldCheck: false,
+    });
+
+    // edit feature
+    await featureHelper.editFeature({
+      preview: true
+    });
+    await featureHelper.AddFeatureContentDocumentsToHomePage(false);
+    // searching as anon to ensure content is not viewable as draft
+    await anonymousHelper.VerifyFeatureDocumentsAsAnon({ edited: false });
+
+    // log back in and naviagte to content 
+    await loginHelper.loginWithValidUser();
+    await navigateToCreatedContentHelper.navigateToCreatedContent({
+      active: true,
+      deleted: false
+    });
+
+    // moderating to needs review 
+    await contentModerationHelper.authorModerateContent({
+      NeedsReview: true,
+    });
+
+    await featureHelper.AddFeatureContentDocumentsToHomePage(true);
+    // searching as anon to ensure content is not viewable as draft
+    await anonymousHelper.VerifyFeatureDocumentsAsAnon({ edited: true });
+
+
+      // Ensure the page is not locked 
+    await loginHelper.loginWithValidUser();
+    await navigateToCreatedContentHelper.navigateToFeatureContentNews();
     await page.getByRole('link', { name: 'Unlock' }).click();
     await page.getByRole('button', { name: 'Confirm break lock' }).click();
   });
@@ -348,7 +494,7 @@ test.describe('Feature Supervisor Tests', { tag: ['@regression', '@feature', '@s
     await loginHelper.loginWithValidUser();
   });
 
-  test('FEAT-Super-TC01 - Create - Create Feature content as an "Supervisor", perform mandatory field check and preview content', { tag: '@create' }, async ({ featureHelper, anonymousHelper, loginHelper, contentModerationHelper, navigateToCreatedContentHelper, testSetUpData, page, basePage }) =>
+  test('FEAT-Super-TC01.1 - Create - Create Feature content as an "Supervisor", perform mandatory field check and preview content (Feature Content Campaigns)', { tag: '@create' }, async ({ featureHelper, anonymousHelper, loginHelper, contentModerationHelper, navigateToCreatedContentHelper, testSetUpData, page, basePage }) =>
   {
     // creating feature as a draft and performing mandatory field check
     console.log(testSetUpData.contentTitleforTest.contentTitle + ' - creating content with this title');
@@ -358,10 +504,10 @@ test.describe('Feature Supervisor Tests', { tag: ['@regression', '@feature', '@s
       mandatoryFieldCheck: false,
     });
 
-    await featureHelper.AddFeatureToHomePage(false);
+    await featureHelper.AddFeatureContentCampaignsToHomePage(false);
 
     // searching as anon to ensure content is not viewable as draft
-    await anonymousHelper.VerifyfeatureAsAnon({ edited: false });
+    await anonymousHelper.VerifyFeatureCampaignsAsAnon({ edited: false });
 
     // log back in and naviagte to content 
     await loginHelper.loginWithValidUser();
@@ -377,10 +523,10 @@ test.describe('Feature Supervisor Tests', { tag: ['@regression', '@feature', '@s
       Archive: false
     });
 
-    await featureHelper.AddFeatureToHomePage(false);
+    await featureHelper.AddFeatureContentCampaignsToHomePage(false);
 
     // searching as anon to ensure content is not viewable as needs review 
-    await anonymousHelper.VerifyfeatureAsAnon({ edited: false });
+    await anonymousHelper.VerifyFeatureCampaignsAsAnon({ edited: false });
 
     // log back in and naviagte to content 
     await loginHelper.loginWithValidUser();
@@ -396,15 +542,15 @@ test.describe('Feature Supervisor Tests', { tag: ['@regression', '@feature', '@s
       Archive: false
     });
 
-    await featureHelper.AddFeatureToHomePage(false);
+    await featureHelper.AddFeatureContentCampaignsToHomePage(false);
 
     // searching as anon - Content is Published and Added to Featured Content on Home Page but 
     // curent page is in a draft state - verify it is not visible
-    await anonymousHelper.VerifyfeatureAsAnon({ edited: false });
+    await anonymousHelper.VerifyFeatureCampaignsAsAnon({ edited: false });
 
     // log back in and naviagte to content 
     await loginHelper.loginWithValidUser();
-    await navigateToCreatedContentHelper.navigateToFeatureContentCampaigns();
+    await navigateToCreatedContentHelper.NavigateToAllowForModerationFeatureContentCampaigns();
 
     // moderating to Needs Review 
     await contentModerationHelper.supervisorModerateContent({
@@ -415,11 +561,11 @@ test.describe('Feature Supervisor Tests', { tag: ['@regression', '@feature', '@s
 
     // searching as anon - Content is Published and Added to Featured Content on Home Page but 
     // curent page is in a draft state - verify it is not visible
-    await anonymousHelper.VerifyfeatureAsAnon({ edited: false });
+    await anonymousHelper.VerifyFeatureCampaignsAsAnon({ edited: false });
 
     // log back in and naviagte to content 
     await loginHelper.loginWithValidUser();
-    await navigateToCreatedContentHelper.navigateToFeatureContentCampaigns();
+    await navigateToCreatedContentHelper.NavigateToAllowForModerationFeatureContentCampaigns();
 
     // moderating to Published
     await contentModerationHelper.supervisorModerateContent({
@@ -430,7 +576,7 @@ test.describe('Feature Supervisor Tests', { tag: ['@regression', '@feature', '@s
 
     // searching as anon - Content is Published and Added to Featured Content on Home Page but 
     // curent page is in a draft state - verify it is not visible
-    await anonymousHelper.VerifyfeatureAsAnon({ edited: false });
+    await anonymousHelper.VerifyFeatureCampaignsAsAnon({ edited: false });
 
 
     // // log back in and naviagte to content 
@@ -448,20 +594,236 @@ test.describe('Feature Supervisor Tests', { tag: ['@regression', '@feature', '@s
     // });
 
     // // Ensuring Content is not visible when feature is Archived
-    // await anonymousHelper.VerifyfeatureAsAnon({ edited: false });
+    // await anonymousHelper.VerifyFeatureCampaignsAsAnon({ edited: false });
 
     // Ensure the page is not locked 
     // automatically logins based on above test data for each test
     await loginHelper.loginWithValidUser();
-    await basePage.clickContentLink();
-    await page.getByRole('link', { name: 'Content', exact: true }).first().hover();
-    await page.waitForTimeout(1000);
-    await page.getByRole('link', { name: 'Featured Content Campaigns' }).first().click();
+    await navigateToCreatedContentHelper.navigateToFeatureContentCampaigns();
     await page.getByRole('link', { name: 'Unlock' }).click();
     await page.getByRole('button', { name: 'Confirm break lock' }).click();
   });
 
-  test('FEAT-Super-TC02 - Edit - Edit Published Feature content and ensure edit is published as a "Supervisor" ', { tag: '@edit' }, async ({ featureHelper, anonymousHelper, contentModerationHelper, navigateToCreatedContentHelper, loginHelper, page, basePage }) =>
+  test('FEAT-Super-TC01.2 - Create - Create Feature content as an "Supervisor", perform mandatory field check and preview content (Feature Content Documents)', { tag: '@create' }, async ({ featureHelper, anonymousHelper, loginHelper, contentModerationHelper, navigateToCreatedContentHelper, testSetUpData, page, basePage }) =>
+  {
+    // creating feature as a draft and performing mandatory field check
+    console.log(testSetUpData.contentTitleforTest.contentTitle + ' - creating content with this title');
+
+    await featureHelper.createFeature({
+      preview: true,
+      mandatoryFieldCheck: false,
+    });
+
+    await featureHelper.AddFeatureContentDocumentsToHomePage(false);
+
+    // searching as anon to ensure content is not viewable as draft
+    await anonymousHelper.VerifyFeatureDocumentsAsAnon({ edited: false });
+
+    // log back in and naviagte to content 
+    await loginHelper.loginWithValidUser();
+    await navigateToCreatedContentHelper.navigateToCreatedContent({
+      active: true,
+      deleted: false
+    });
+
+    // moderating to needs review 
+    await contentModerationHelper.supervisorModerateContent({
+      NeedsReview: true,
+      Published: false,
+      Archive: false
+    });
+
+    await featureHelper.AddFeatureContentDocumentsToHomePage(false);
+
+    // searching as anon to ensure content is not viewable as needs review 
+    await anonymousHelper.VerifyFeatureDocumentsAsAnon({ edited: false });
+
+    // log back in and naviagte to content 
+    await loginHelper.loginWithValidUser();
+    await navigateToCreatedContentHelper.navigateToCreatedContent({
+      active: true,
+      deleted: false
+    });
+
+    // moderating to published  
+    await contentModerationHelper.supervisorModerateContent({
+      NeedsReview: false,
+      Published: true,
+      Archive: false
+    });
+
+    await featureHelper.AddFeatureContentDocumentsToHomePage(false);
+
+    // searching as anon - Content is Published and Added to Featured Content on Home Page but 
+    // curent page is in a draft state - verify it is not visible
+    await anonymousHelper.VerifyFeatureDocumentsAsAnon({ edited: false });
+
+    // log back in and naviagte to content 
+    await loginHelper.loginWithValidUser();
+    await navigateToCreatedContentHelper.NavigateToAllowForModerationFeatureContentDocuments();
+
+    // moderating to Needs Review 
+    await contentModerationHelper.supervisorModerateContent({
+      NeedsReview: true,
+      Published: false,
+      Archive: false
+    });
+
+    // searching as anon - Content is Published and Added to Featured Content on Home Page but 
+    // curent page is in a draft state - verify it is not visible
+    await anonymousHelper.VerifyFeatureDocumentsAsAnon({ edited: false });
+
+    // log back in and naviagte to content 
+    await loginHelper.loginWithValidUser();
+    await navigateToCreatedContentHelper.NavigateToAllowForModerationFeatureContentDocuments();
+
+    // moderating to Published
+    await contentModerationHelper.supervisorModerateContent({
+      NeedsReview: false,
+      Published: true,
+      Archive: false
+    });
+
+    // searching as anon - Content is Published and Added to Featured Content on Home Page but 
+    // curent page is in a draft state - verify it is not visible
+    await anonymousHelper.VerifyFeatureDocumentsAsAnon({ edited: false });
+
+
+    // // log back in and naviagte to content 
+    // await loginHelper.loginWithValidUser();
+    // await navigateToCreatedContentHelper.navigateToCreatedContent({
+    //   active: true,
+    //   deleted: false
+    // });
+
+    // // moderating to Archived  
+    // await contentModerationHelper.supervisorModerateContent({
+    //   NeedsReview: false,
+    //   Published: false,
+    //   Archive: true
+    // });
+
+    // // Ensuring Content is not visible when feature is Archived
+    // await anonymousHelper.VerifyFeatureDocumentsAsAnon({ edited: false });
+
+    // Ensure the page is not locked 
+    // automatically logins based on above test data for each test
+    await loginHelper.loginWithValidUser();
+    await navigateToCreatedContentHelper.navigateToFeatureContentDocuments();
+    await page.getByRole('link', { name: 'Unlock' }).click();
+    await page.getByRole('button', { name: 'Confirm break lock' }).click();
+  });
+
+  test('FEAT-Super-TC01.3 - Create - Create Feature content as an "Supervisor", perform mandatory field check and preview content (Feature Content Homepage News)', { tag: '@create' }, async ({ featureHelper, anonymousHelper, loginHelper, contentModerationHelper, navigateToCreatedContentHelper, testSetUpData, page, basePage }) =>
+  {
+    // creating feature as a draft and performing mandatory field check
+    console.log(testSetUpData.contentTitleforTest.contentTitle + ' - creating content with this title');
+
+    await featureHelper.createFeature({
+      preview: true,
+      mandatoryFieldCheck: false,
+    });
+
+    await featureHelper.AddFeatureContentNewsToHomePage(false);
+
+    // searching as anon to ensure content is not viewable as draft
+    await anonymousHelper.VerifyFeatureDocumentsNewsAsAnon({ edited: false });
+
+    // log back in and naviagte to content 
+    await loginHelper.loginWithValidUser();
+    await navigateToCreatedContentHelper.navigateToCreatedContent({
+      active: true,
+      deleted: false
+    });
+
+    // moderating to needs review 
+    await contentModerationHelper.supervisorModerateContent({
+      NeedsReview: true,
+      Published: false,
+      Archive: false
+    });
+
+    await featureHelper.AddFeatureContentNewsToHomePage(false);
+
+    // searching as anon to ensure content is not viewable as needs review 
+    await anonymousHelper.VerifyFeatureDocumentsNewsAsAnon({ edited: false });
+
+    // log back in and naviagte to content 
+    await loginHelper.loginWithValidUser();
+    await navigateToCreatedContentHelper.navigateToCreatedContent({
+      active: true,
+      deleted: false
+    });
+
+    // moderating to published  
+    await contentModerationHelper.supervisorModerateContent({
+      NeedsReview: false,
+      Published: true,
+      Archive: false
+    });
+
+    await featureHelper.AddFeatureContentNewsToHomePage(false);
+
+    // searching as anon - Content is Published and Added to Featured Content on Home Page but 
+    // curent page is in a draft state - verify it is not visible
+    await anonymousHelper.VerifyFeatureDocumentsNewsAsAnon({ edited: false });
+
+    // log back in and naviagte to content 
+    await loginHelper.loginWithValidUser();
+    await navigateToCreatedContentHelper.NavigateToAllowForModerationFeatureContentNews();
+
+    // moderating to Needs Review 
+    await contentModerationHelper.supervisorModerateContent({
+      NeedsReview: true,
+      Published: false,
+      Archive: false
+    });
+
+    // searching as anon - Content is Published and Added to Featured Content on Home Page but 
+    // curent page is in a draft state - verify it is not visible
+    await anonymousHelper.VerifyFeatureDocumentsNewsAsAnon({ edited: false });
+
+    // log back in and naviagte to content 
+    await loginHelper.loginWithValidUser();
+    await navigateToCreatedContentHelper.NavigateToAllowForModerationFeatureContentNews();
+
+    // moderating to Published
+    await contentModerationHelper.supervisorModerateContent({
+      NeedsReview: false,
+      Published: true,
+      Archive: false
+    });
+
+    // searching as anon - Content is Published and Added to Featured Content on Home Page but 
+    // curent page is in a draft state - verify it is not visible
+    await anonymousHelper.VerifyFeatureDocumentsNewsAsAnon({ edited: false });
+
+
+    // // log back in and naviagte to content 
+    // await loginHelper.loginWithValidUser();
+    // await navigateToCreatedContentHelper.navigateToCreatedContent({
+    //   active: true,
+    //   deleted: false
+    // });
+
+    // // moderating to Archived  
+    // await contentModerationHelper.supervisorModerateContent({
+    //   NeedsReview: false,
+    //   Published: false,
+    //   Archive: true
+    // });
+
+    // // Ensuring Content is not visible when feature is Archived
+    // await anonymousHelper.VerifyFeatureNewsAsAnon({ edited: false });
+
+    // Ensure the page is not locked 
+    await loginHelper.loginWithValidUser();
+    await navigateToCreatedContentHelper.navigateToFeatureContentNews();
+    await page.getByRole('link', { name: 'Unlock' }).click();
+    await page.getByRole('button', { name: 'Confirm break lock' }).click();
+  });
+
+  test('FEAT-Super-TC02.1 - Edit - Edit Published Feature content and ensure edit is published as a "Supervisor" (Feature Content Campaigns)', { tag: '@edit' }, async ({ featureHelper, anonymousHelper, contentModerationHelper, navigateToCreatedContentHelper, loginHelper, page, basePage }) =>
   {
     // creating content
     await featureHelper.createFeature({
@@ -501,7 +863,7 @@ test.describe('Feature Supervisor Tests', { tag: ['@regression', '@feature', '@s
       Archive: false
     });
 
-    await featureHelper.AddFeatureToHomePage(false);
+    await featureHelper.AddFeatureContentCampaignsToHomePage(true);
     // moderating to Published
     await contentModerationHelper.supervisorModerateContent({
       NeedsReview: false,
@@ -509,16 +871,128 @@ test.describe('Feature Supervisor Tests', { tag: ['@regression', '@feature', '@s
       Archive: false
     });
     // searching as anon to verify edited content
-    await anonymousHelper.VerifyfeatureAsAnon({ edited: true });
-    ;
+    await anonymousHelper.VerifyFeatureCampaignsAsAnon({ edited: true });
 
-    // Ensure the page is not locked 
+     // Ensure the page is not locked 
     // automatically logins based on above test data for each test
     await loginHelper.loginWithValidUser();
-    await basePage.clickContentLink();
-    await page.getByRole('link', { name: 'Content', exact: true }).first().hover();
-    await page.waitForTimeout(1000);
-    await page.getByRole('link', { name: 'Featured Content Campaigns' }).first().click();
+    await navigateToCreatedContentHelper.navigateToFeatureContentCampaigns();
+    await page.getByRole('link', { name: 'Unlock' }).click();
+    await page.getByRole('button', { name: 'Confirm break lock' }).click();
+  });
+
+    test('FEAT-Super-TC02.2 - Edit - Edit Published Feature content and ensure edit is published as a "Supervisor" (Feature Content Documents)', { tag: '@edit' }, async ({ featureHelper, anonymousHelper, contentModerationHelper, navigateToCreatedContentHelper, loginHelper, page, basePage }) =>
+  {
+    // creating content
+    await featureHelper.createFeature({
+      preview: false,
+      mandatoryFieldCheck: false,
+    });
+
+    // moderating to published  
+    await contentModerationHelper.supervisorModerateContent({
+      NeedsReview: false,
+      Published: true,
+      Archive: false
+    });
+
+    // await featureHelper.AddFeatureToHomePage(false);
+    // // moderating to Published
+    // await contentModerationHelper.supervisorModerateContent({
+    //   NeedsReview: true,
+    //   Published: true,
+    //   Archive: false
+    // });
+
+    // await navigateToCreatedContentHelper.navigateToCreatedContent({
+    //   active: true,
+    //   deleted: false
+    // });
+
+    // edit feature
+    await featureHelper.editFeature({
+      preview: false
+    });
+
+    // moderating to Published
+    await contentModerationHelper.supervisorModerateContent({
+      NeedsReview: false,
+      Published: true,
+      Archive: false
+    });
+
+    await featureHelper.AddFeatureContentDocumentsToHomePage(true);
+    // moderating to Published
+    await contentModerationHelper.supervisorModerateContent({
+      NeedsReview: false,
+      Published: true,
+      Archive: false
+    });
+    // searching as anon to verify edited content
+    await anonymousHelper.VerifyFeatureDocumentsAsAnon({ edited: true });
+
+     // Ensure the page is not locked 
+    // automatically logins based on above test data for each test
+    await loginHelper.loginWithValidUser();
+    await navigateToCreatedContentHelper.navigateToFeatureContentDocuments();
+    await page.getByRole('link', { name: 'Unlock' }).click();
+    await page.getByRole('button', { name: 'Confirm break lock' }).click();
+  });
+
+    test('FEAT-Super-TC02.3 - Edit - Edit Published Feature content and ensure edit is published as a "Supervisor" (Feature Content Homepage News)', { tag: '@edit' }, async ({ featureHelper, anonymousHelper, contentModerationHelper, navigateToCreatedContentHelper, loginHelper, page, basePage }) =>
+  {
+    // creating content
+    await featureHelper.createFeature({
+      preview: false,
+      mandatoryFieldCheck: false,
+    });
+
+    // moderating to published  
+    await contentModerationHelper.supervisorModerateContent({
+      NeedsReview: false,
+      Published: true,
+      Archive: false
+    });
+
+    // await featureHelper.AddFeatureToHomePage(false);
+    // // moderating to Published
+    // await contentModerationHelper.supervisorModerateContent({
+    //   NeedsReview: true,
+    //   Published: true,
+    //   Archive: false
+    // });
+
+    // await navigateToCreatedContentHelper.navigateToCreatedContent({
+    //   active: true,
+    //   deleted: false
+    // });
+
+    // edit feature
+    await featureHelper.editFeature({
+      preview: false
+    });
+
+    // moderating to Published
+    await contentModerationHelper.supervisorModerateContent({
+      NeedsReview: false,
+      Published: true,
+      Archive: false
+    });
+
+    await featureHelper.AddFeatureContentNewsToHomePage(true);
+    // moderating to Published
+    await contentModerationHelper.supervisorModerateContent({
+      NeedsReview: false,
+      Published: true,
+      Archive: false
+    });
+    // searching as anon to verify edited content
+    await anonymousHelper.VerifyFeatureDocumentsNewsAsAnon({ edited: true });
+
+     // Ensure the page is not locked 
+    // automatically logins based on above test data for each test
+    await loginHelper.loginWithValidUser();
+    await navigateToCreatedContentHelper.navigateToFeatureContentNews();
     await page.getByRole('link', { name: 'Unlock' }).click();
     await page.getByRole('button', { name: 'Confirm break lock' }).click();
   });
@@ -562,7 +1036,7 @@ test.describe('Feature Supervisor Tests', { tag: ['@regression', '@feature', '@s
     });
 
     // searching as anon to ensure content is not viewable
-    await anonymousHelper.VerifyfeatureAsAnon({ edited: false });
+    await anonymousHelper.VerifyFeatureCampaignsAsAnon({ edited: false });
   });
 
   test('FEAT-Super-TC04 - Delete - Can delete Article created by "Author" as an "Supervisor"', { tag: '@delete' }, async ({ featureHelper, testSetUpData, basePage, loginHelper, navigateToCreatedContentHelper }) =>

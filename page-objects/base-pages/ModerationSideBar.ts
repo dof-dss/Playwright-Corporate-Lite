@@ -101,7 +101,7 @@ export class ModerationSideBar
     async clickEditContentButton()
     {
         await this.testSteps.LogInfo('Clicking "Edit" button in Moderation Sidebar');
-        await this.editcontentbutton.click();
+        await this.editcontentbutton.isVisible() ? await this.editcontentbutton.click() : await this.editdraftbutton.click();
     }
 
     async clickSubmitForReviewButton()

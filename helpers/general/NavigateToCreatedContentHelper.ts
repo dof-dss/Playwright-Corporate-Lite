@@ -2,6 +2,7 @@ import { expect, Page } from '@playwright/test';
 import { BasePage } from '@poms/base-pages/BasePage';
 import { UserPage } from '@poms/base-pages/UserPage';
 import { ContentPage } from '@poms/base-pages/ContentPage';
+import { ModerationSideBar } from '@poms/base-pages/ModerationSideBar';
 import { TestSteps } from '@poms/base-pages/TestSteps';
 import { TestSetUpData, TestData } from '../../test-data/TestDataObject';
 import { BooksHelper } from '@poms/content-pages/Article/ArticleCreatePage';
@@ -18,6 +19,7 @@ export class NavigateToCreatedContentHelper
     private readonly userPage: UserPage;
     private readonly basePage: BasePage;
     private readonly contentPage: ContentPage;
+    private readonly moderationSideBar: ModerationSideBar;
     private readonly testSteps: TestSteps;
 
     // constructor
@@ -31,6 +33,7 @@ export class NavigateToCreatedContentHelper
         this.userPage = new UserPage(page, testSetUpData);
         this.basePage = new BasePage(page, testSetUpData);
         this.contentPage = new ContentPage(page, testSetUpData);
+        this.moderationSideBar = new ModerationSideBar(page, testSetUpData, testData);
         this.testSteps = new TestSteps();
     }
 
@@ -60,6 +63,8 @@ export class NavigateToCreatedContentHelper
             await this.contentPage.confirmContentDoesNotExist(this.testSetUpData.contentTitleforTest.contentTitle);
         }
     }
+
+
 
     async navigateToCreatedBook(options: ContentState, bookOptions: BooksHelper)
     {
@@ -127,7 +132,73 @@ export class NavigateToCreatedContentHelper
         }
 
         await this.page.getByRole('link', { name: 'Featured Content Campaigns' }).first().click();
+    }
 
+   async NavigateToAllowForModerationFeatureContentCampaigns()
+    {
+        await this.navigateToFeatureContentCampaigns();
         await this.page.getByRole('link', { name: 'Latest version' }).first().click();
+    }
+
+    // navigation method
+    async navigateToFeatureContentDocuments()
+    {
+        // try catch as sometimes the toolbar burger button needs clicked to display the content link
+        try
+        {
+            await this.testSteps.LogInfo('Attempting to hover over content link');
+            // constant poll for 2 seconds to check for link
+            await this.basePage.contentLink.waitFor({ state: 'visible', timeout: 2000 });
+            // click link
+            await this.basePage.contentLink.hover();
+        }
+        catch
+        {
+            await this.testSteps.LogInfo('Clicking admin tool bar link to change nav view');
+            // if timeout fails above click on toolbar burger button
+            await this.basePage.adminToolbar.click();
+            // then click content link
+            await this.testSteps.LogInfo('Clicking content link');
+            await this.basePage.contentLink.hover();
+        }
+
+        await this.page.getByRole('link', { name: 'Featured Content Documents' }).first().click();
+    }
+
+    async NavigateToAllowForModerationFeatureContentDocuments()
+    {
+        await this.navigateToFeatureContentDocuments();
+        await this.page.getByRole('link', { name: 'Latest version' }).first().click();
+    }
+
+
+    async navigateToFeatureContentNews()
+    {
+        await this.basePage.clickContentLink();
+        await this.contentPage.contentPageURLCheck();
+        await this.contentPage.enterContentNameToReturnTo("Featured Content Homepage News");
+        await this.contentPage.clickFilterButton();
+
+
+        await this.contentPage.clickTargetContentLink("Featured Content Homepage News");
+        // Ensure user is on correct page when clicking on Content link
+        await this.testSteps.LogInfo(`Ensuring user is on "Featured Content Homepage News" after clicking link on Content Page`);
+
+        // Consultation title is different as it has a span to indicate the state e.g OPEN CONSULTATION -
+        // so we check both the contains and normalised-space conditions in one xpath
+        await expect(this.page.getByRole('heading', { level: 1 }))
+            .toContainText("Featured Content Homepage News");
+
+
+        // click edit content
+        await this.moderationSideBar.openModerationSideBar();
+        await this.moderationSideBar.clickEditContentButton();
+    }
+
+    async NavigateToAllowForModerationFeatureContentNews()
+    {
+        await this.navigateToFeatureContentNews();
+        await this.page.getByRole('link', { name: 'Latest version' }).first().click();
+
     }
 }

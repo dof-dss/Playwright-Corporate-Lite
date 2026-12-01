@@ -905,7 +905,7 @@ export class AnonymousHelper
     }
 
     // Unique Feature verification for anonymous users
-    async VerifyfeatureAsAnon({ edited }: ContentEdited)
+    async VerifyFeatureCampaignsAsAnon({ edited }: ContentEdited)
     {
         await this.basePage.logOut();
         await this.homePage.homePageURLCheck();
@@ -942,6 +942,87 @@ export class AnonymousHelper
 
             await this.testSteps.LogInfo(`Verifying feature teaser "${teaser}" is visible`);
             await expect(card.locator('div.card__body p', { hasText: teaser })).toBeVisible();
+        }
+        else
+        {
+            await this.testSteps.LogInfo(`Verifying feature "${title}" is unpublished and NOT visible`);
+            await expect(cardTitle).toBeHidden();
+        }
+
+    }
+
+    async VerifyFeatureDocumentsAsAnon({ edited }: ContentEdited)
+    {
+        await this.basePage.logOut();
+        await this.homePage.homePageURLCheck();
+
+        const feature = this.testData.Feature;
+        const title = edited ? feature.titleEdited : feature.title;
+        const isPublished = this.testSetUpData.moderationStateForTest.moderationState ===
+            this.testSetUpData.validModerationStates.published;
+
+        // await this.testSteps.LogInfo('Verifying feature as anonymous user');
+        // await this.homePage.navigateToHome();
+
+        const campaignsHeading = this.page.getByRole('heading', { level: 2, name: 'Our Documents', exact: true });
+        await this.testSteps.LogInfo('Verifying "Our Documents" heading is visible');
+        await expect(campaignsHeading).toBeVisible();
+
+        const cardDeck = this.page.locator(`//h2[normalize-space(.)='Our Documents']/following-sibling::div[contains(@class,'card-deck')][1]`);
+
+        const cardTitle = cardDeck.locator('h3.card__title > span').filter({ hasText: title });
+
+        if (isPublished)
+        {
+            await this.testSteps.LogInfo(`Verifying feature "${title}" is published and visible`);
+            await this.testSteps.LogInfo(`Verifying feature title "${title}" is visible in an h3 span`);
+            await expect(cardTitle).toBeVisible();
+
+            const teaser = edited ? feature.teaserEdited : feature.teaser;
+            const card = cardDeck.locator('a.card').filter({
+                has: this.page.locator('h3.card__title > span').filter({ hasText: title })
+            });
+
+            await this.testSteps.LogInfo('Verifying an image is visible in Our Documents');
+            await expect(cardDeck.locator('img').first()).toBeVisible();
+
+            await this.testSteps.LogInfo(`Verifying feature teaser "${teaser}" is visible`);
+            await expect(card.locator('div.card__body p', { hasText: teaser })).toBeVisible();
+        }
+        else
+        {
+            await this.testSteps.LogInfo(`Verifying feature "${title}" is unpublished and NOT visible`);
+            await expect(cardTitle).toBeHidden();
+        }
+
+    }
+
+    async VerifyFeatureDocumentsNewsAsAnon({ edited }: ContentEdited)
+    {
+        await this.basePage.logOut();
+        await this.homePage.homePageURLCheck();
+
+        const feature = this.testData.Feature;
+        const title = edited ? feature.titleEdited : feature.title;
+        const isPublished = this.testSetUpData.moderationStateForTest.moderationState ===
+            this.testSetUpData.validModerationStates.published;
+
+
+        const cardTitle = this.page.locator(`//section[contains(@class,'section--featured-highlights section--featured')]//h3/span[normalize-space(.) = "${title}"]`);
+
+
+        if (isPublished)
+        {
+            await this.testSteps.LogInfo(`Verifying feature "${title}" is published and visible`);
+            await this.testSteps.LogInfo(`Verifying feature title "${title}" is visible in an h3 span`);
+            await expect(cardTitle).toBeVisible();
+
+            const teaser = edited ? feature.teaserEdited : feature.teaser;
+            const card = cardTitle.locator('a.card').filter({
+                has: this.page.locator('h3.card__title > span').filter({ hasText: title })
+            });
+
+            //await expect(this.page.locator(`//span[normalize-space(.)="${title}"]/../../preceding-sibling::div//figcaption[normalize-space(.)= "Testing Image Caption"][preceding-sibling::img]`)).toBeVisible();
         }
         else
         {
