@@ -15,6 +15,7 @@ import { RevertRevisionsPage } from '@poms/base-pages/RevertRevisionsPage';
 import { VerificationHelper } from './VerificationHelper';
 import { LinkComparePage } from '@poms/content-pages/Link/LinkComparePage';
 import { PageComparePage } from '@poms/content-pages/Page/PageComparePage';
+import { SecureMarketsComparePage } from '@poms/content-pages/SecureMarket/SecureMarketsComparePage';
 
 export interface DeleteRevisionsOptions
 {
@@ -44,6 +45,7 @@ export class RevisionHelper
     readonly newsComparePage: NewsComparePage;
     readonly publicationComparePage: PublicationComparePage;
     readonly profileComparePage: ProfileComparePage;
+    readonly secureMarketsComparePage: SecureMarketsComparePage;
     readonly pageComparePage: PageComparePage;
     readonly deleteRevisionsPage: DeleteRevisionsPage;
     readonly revertRevisionsPage: RevertRevisionsPage;
@@ -68,6 +70,7 @@ export class RevisionHelper
         this.newsComparePage = new NewsComparePage(page, this.testSetUpData, this.testdata);
         this.publicationComparePage = new PublicationComparePage(page, this.testSetUpData, this.testdata);
         this.profileComparePage = new ProfileComparePage(page, this.testSetUpData, this.testdata);
+        this.secureMarketsComparePage = new SecureMarketsComparePage(page, this.testSetUpData, this.testdata);
         this.pageComparePage = new PageComparePage(page, this.testSetUpData, this.testdata);
         this.deleteRevisionsPage = new DeleteRevisionsPage(page);
         this.revertRevisionsPage = new RevertRevisionsPage(page);
@@ -124,6 +127,10 @@ export class RevisionHelper
             }
             case this.testSetUpData.validContentTypeList.page: {
                 await this.pageComparePage.verifyComparePage();
+                break;
+            }
+            case this.testSetUpData.validContentTypeList.secureMarket: {
+               await this.secureMarketsComparePage.verifyCompareSecureMarket();
                 break;
             }
         }
@@ -320,6 +327,10 @@ export class RevisionHelper
                     break;
                 case this.testSetUpData.validContentTypeList.page: {
                     this.testSetUpData.contentTitleforTest.contentTitle = this.testdata.Page.title;
+                }
+                    break;
+                case this.testSetUpData.validContentTypeList.secureMarket: {
+                    this.testSetUpData.contentTitleforTest.contentTitle = this.testdata.SecureMarket.title;
                 }
                     break;
             }

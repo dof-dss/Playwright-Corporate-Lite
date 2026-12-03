@@ -38,6 +38,8 @@ export const TestSetUpData = {
     homepage_supervisor_password: process.env.HOMEPAGE_SUPERVISOR_PASSWORD!,
     secure_stats_supervisor_username: process.env.SECURE_STATS_SUPERVISOR_USERNAME!,
     secure_stats_supervisor_password: process.env.SECURE_STATS_SUPERVISOR_PASSWORD!,
+    secure_market_author_username: process.env.SECURE_MARKET_AUTHOR_USERNAME!,
+    secure_market_author_password: process.env.SECURE_MARKET_AUTHOR_PASSWORD!,
     secure_market_supervisor_username: process.env.SECURE_MARKET_SUPERVISOR_USERNAME!,
     secure_market_supervisor_password: process.env.SECURE_MARKET_SUPERVISOR_PASSWORD!,
     publication_series_super_username: process.env.PUBLICATION_SERIES_SUPER_USERNAME!,
@@ -68,7 +70,10 @@ export const TestSetUpData = {
     publicationExternalLink: 'Publication External Link',
     researcherProfile: 'Researcher profile',
     secureStats: 'Secure statistics',
+        secureStatsExternalLink: 'Secure statistics External Link',
     secureMarket: 'Secure - market sensitive statistics',
+    secureMarketExternalLink: 'Secure Market External Link',
+
     webform: 'Webform'
   },
 
@@ -113,7 +118,7 @@ const formattedStartDate18MonthsEarlier = startDate18MonthsEarlier.toISOString()
 
 const startDateEdited = new Date();
 // adding 7 days to todays date
-startDateEdited.setDate(startDateEdited.getDate() + 2);
+startDateEdited.setDate(startDateEdited.getDate() + 32);
 // Format to YYYY-MM-DD
 const formattedStarDateEdited = startDateEdited.toISOString().split('T')[0];
 
@@ -128,7 +133,7 @@ const formattedEndDate18MonthsEarlier = endDate18MonthsEarlier.toISOString().spl
 
 const endDateEdited = new Date();
 // adding 7 days to todays date
-endDateEdited.setDate(endDateEdited.getDate() + 14);
+endDateEdited.setDate(endDateEdited.getDate() + 37);
 // Format to YYYY-MM-DD
 const formattedEndDateEdited = endDateEdited.toISOString().split('T')[0];
 
@@ -573,6 +578,27 @@ export const TestData = {
       'Business Data for Research (BDR)'
     ]
 
+  },
+
+  SecureMarket: {
+    title: 'Automated Test - New sample Secure Market title' + ' - ' + getTimestamp(),
+    titleEdited: 'Automated Test - Edited sample Secure Market title' + ' - ' + getTimestamp(),
+    revisionlog: 'This is an automated revision log message',
+    revisionlogEdited: 'This is an edited automated revision log message',
+    publishedDate: formattedStartDate,
+    publishedDateEdited: formattedStarDateEdited,
+    publicationTypes: ['Circulars'],
+    publicationTypesEdited: ['Consultation reports'],
+    publicationSeries: 'Annual Business Inquiry',
+    publicationSeriesEdited: 'Northern Ireland economic trade statistics',
+    summary: 'This is new Secure Market summary',
+    summaryEdited: 'This is edited Secure Market summary',
+    body: 'This is new Secure Market body',
+    bodyEdited: 'This is edited Secure Market body',
+    externalPublication: 'https://www.nidirect.gov.uk',
+    externalPublicationEdited: 'https://www.bbc.co.uk',
+    linkText: 'NI Direct',
+    linkTextEdited: 'BBC News',
   },
 
   MediaLibrary: {

@@ -218,13 +218,11 @@ export class VerificationHelper
                 await this.publicationNodePage.publicationNodeURLCheck();
                 if (edited === false)
                 {
-                    await this.publicationNodePage.verifyExternalLinkPublication({
-                    });
+                    await this.publicationNodePage.verifyExternalLinkPublication();
                 }
                 else
                 {
-                    await this.publicationNodePage.verifyEditedExternalLinkPublication({
-                    });
+                    await this.publicationNodePage.verifyEditedExternalLinkPublication();
                 }
                 break;
             }

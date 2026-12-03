@@ -155,7 +155,7 @@ export class PublicationNodePage
     }
 
     //verify publication method
-    async verifyExternalLinkPublication(_: VerifyOptions)
+    async verifyExternalLinkPublication()
     {
         // verify title
         await this.testSteps.LogInfo(`Verifying title "${this.testData.Publication.title}" is visible`);
@@ -187,7 +187,7 @@ export class PublicationNodePage
 
 
     //verify edited publication method
-    async verifyEditedExternalLinkPublication(_: VerifyOptions)
+    async verifyEditedExternalLinkPublication()
     {
         // verify title
         await this.testSteps.LogInfo(`Verifying title "${this.testData.Publication.titleEdited}" is visible`);

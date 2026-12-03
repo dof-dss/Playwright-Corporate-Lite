@@ -220,7 +220,7 @@ export class PublicationHelper
         // Save and verify
         await this.createPage.clickSaveButton();
         await this.publicationNodePage.publicationNodeURLCheck();
-        await this.publicationNodePage.verifyExternalLinkPublication({});
+        await this.publicationNodePage.verifyExternalLinkPublication();
     }
 
     // create Publication method
@@ -254,7 +254,7 @@ export class PublicationHelper
         // Save and verify
         await this.createPage.clickSaveButton();
         await this.publicationNodePage.publicationNodeURLCheck();
-        await this.publicationNodePage.verifyEditedExternalLinkPublication({});
+        await this.publicationNodePage.verifyEditedExternalLinkPublication();
     }
 }
 

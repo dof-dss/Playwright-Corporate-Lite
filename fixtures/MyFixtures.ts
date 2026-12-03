@@ -9,6 +9,7 @@ import { ConsultationHelper } from '@helpers/content/ConsultationHelper';
 import { ContactHelper } from '@helpers/content/ContactHelper';
 import { NewsHelper } from '@helpers/content/NewsHelper';
 import { PublicationHelper } from '@helpers/content/PublicationHelper';
+import { SecureMarketHelper } from '@helpers/content/SecureMarketHelper';
 import { GalleryHelper } from '@helpers/content/GalleryHelper';
 import { ContentModerationHelper } from '@helpers/general/ContentModerationHelper';
 import { AnonymousHelper } from '@helpers/general/AnonymousHelper';
@@ -36,6 +37,7 @@ type MyFixtures = {
     consultationHelper: ConsultationHelper;
     newsHelper: NewsHelper;
     publicationHelper: PublicationHelper;
+    secureMarketHelper: SecureMarketHelper;
     galleryHelper: GalleryHelper;
     contactHelper: ContactHelper;
     linkHelper: LinkHelper;
@@ -159,6 +161,10 @@ export const test = base.extend<MyFixtures>({
     publicationHelper: async ({ page, testSetUpData, testData }, use) =>
     {
         await use(new PublicationHelper(page, testSetUpData, testData));
+    },
+    secureMarketHelper: async ({ page, testSetUpData, testData }, use) =>
+    {
+        await use(new SecureMarketHelper(page, testSetUpData, testData));
     },
     consultationHelper: async ({ page, testSetUpData, testData }, use) =>
     {

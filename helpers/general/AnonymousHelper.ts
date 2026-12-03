@@ -186,6 +186,11 @@ export class AnonymousHelper
         {
             await this.VerifyPublicationAsAnon({ edited });
         }
+
+            if (this.testSetUpData.contentTypeforTest.contentType === this.testSetUpData.validContentTypeList.secureMarket)
+        {
+            await this.VerifySecureMarketAsAnon({ edited });
+        }
     }
 
     // this method is used for the searchFacetsAsAnon method above as it is reused multiple times is accepts the edited param to determine what content to seek
@@ -901,6 +906,115 @@ export class AnonymousHelper
                 await openLinkContaining(researchTopic);
             }
             await verifyPublicationTopicListing();
+        }
+    }
+
+    // Unique Secure Market verification for anonymous users
+    async VerifySecureMarketAsAnon({ edited }: ContentEdited)
+    {
+        await this.testSteps.LogInfo('----- Verifying Secure Market Topics -----');
+        const secureMarket = this.testData.SecureMarket;
+        const title = edited ? secureMarket.titleEdited : secureMarket.title;
+        const statistics = edited ? this.testData.Publication.statisticsEdited : this.testData.Publication.statistics;
+        const research = edited ? this.testData.Publication.researchEdited : this.testData.Publication.research;
+        const isPublished = this.testSetUpData.moderationStateForTest.moderationState === this.testSetUpData.validModerationStates.published;
+        const openLinkContaining = async (text: string, exact = false) =>
+        {
+            const link = exact
+                ? this.page.getByRole('link', { name: text, exact: true })
+                : this.page.getByRole('link').filter({ hasText: text }).first();
+
+            await this.testSteps.LogInfo(`Opening link containing text: "${text}"`);
+
+            await expect(link).toBeVisible();
+            await link.click();
+        };
+        const verifySecureMarketTopicListing = async () =>
+        {
+            const secureMarketLink = this.page.getByRole('link').filter({ hasText: title }).first();
+            if (isPublished)
+            {
+                await this.testSteps.LogInfo(`Verifying published secure market "${title}" is visible`);
+                try
+                {
+                    await expect(secureMarketLink).toBeVisible();
+                }
+                catch
+                {
+                    const seeAllPublicationsLink = this.page.getByRole('link', {
+                        name: 'See all publications in this topic',
+                        exact: true
+                    });
+                    if (await seeAllPublicationsLink.isVisible())
+                    {
+                        await seeAllPublicationsLink.click();
+                    }
+                    
+                    // enter title into field with the id 'edit-search-publications--2'
+                    await this.page.fill('#edit-search-publications--2', title);
+                    // click the input field with the id edit-submit-publication-search--2
+                    await this.page.click('#edit-submit-publication-search--2');
+                    await expect(secureMarketLink).toBeVisible();
+                }
+                await secureMarketLink.click();
+                await this.verificationHelper.verifyChosenContent({ edited });
+            }
+            else
+            {
+                await this.testSteps.LogInfo(`Verifying unpublished secure market "${title}" is not visible`);
+                try
+                {
+                    await expect(secureMarketLink).toBeHidden();
+                }
+                catch
+                {
+                    await this.page.reload();
+                    await expect(secureMarketLink).toBeHidden();
+                }
+            }
+        };
+
+        if (statistics.length > 0 && statistics[0] !== '- None -')
+        {
+            await this.testSteps.LogInfo('----- Verifying Secure Market via Statistics -----');
+            await this.homePage.navigateToHome();
+            if (edited)
+            {
+                await openLinkContaining('Statistics and Research');
+                for (const statistic of statistics)
+                {
+                    await openLinkContaining(statistic);
+                }
+            }
+            else
+            {
+                await openLinkContaining(`${statistics[0]} ${statistics[1]}`);
+                await openLinkContaining('Census Information');
+                await openLinkContaining(`${statistics[2]} Find information`);
+                for (const statistic of statistics.slice(3))
+                {
+                    await openLinkContaining(statistic);
+                }
+            }
+            await verifySecureMarketTopicListing();
+        }
+
+        if (research.length > 0 && research[0] !== '- None -')
+        {
+            await this.testSteps.LogInfo('----- Verifying Secure Market via Research and support -----');
+            await this.homePage.navigateToHome();
+            await this.homePage.enterContentTitleInSearch(research[0]);
+            await this.homePage.clickSearchButton();
+            const researchLink = this.page.getByRole('link').filter({
+                has: this.page.getByRole('heading', { name: research[0], exact: true })
+            });
+            await expect(researchLink).toBeVisible();
+            await researchLink.click();
+            for (const researchTopic of research.slice(1))
+            {
+                await openLinkContaining(researchTopic);
+            }
+            await verifySecureMarketTopicListing();
         }
     }
 
