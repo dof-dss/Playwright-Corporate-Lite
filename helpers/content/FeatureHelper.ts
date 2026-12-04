@@ -23,6 +23,7 @@ export interface SaveOptions
 export interface EditSaveOptions
 {
     preview: boolean;
+    dropoff?: boolean;
 };
 
 export interface DeleteOptions
@@ -134,6 +135,15 @@ export class FeatureHelper
         await this.moderationSideBar.openModerationSideBar();
         // click edit content
         await this.moderationSideBar.clickEditContentButton();
+
+        if (options.dropoff)
+        {
+            await this.createPage.clickPreviewButton();
+            await this.previewPage.performURLCheck();
+            await this.featureNodePage.verifyFeature({ preview: true });
+            await this.previewPage.clickBackToContentEdittingButton();
+            await this.featureEditPage.returnFromPreviewFeaturePageURLCheck();
+        }
 
         // complete feature form using edit isolated test data 
         await this.featureEditPage.editFeatureForm({

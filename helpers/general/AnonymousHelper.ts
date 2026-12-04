@@ -187,9 +187,14 @@ export class AnonymousHelper
             await this.VerifyPublicationAsAnon({ edited });
         }
 
-            if (this.testSetUpData.contentTypeforTest.contentType === this.testSetUpData.validContentTypeList.secureMarket)
+        if (this.testSetUpData.contentTypeforTest.contentType === this.testSetUpData.validContentTypeList.secureMarket)
         {
             await this.VerifySecureMarketAsAnon({ edited });
+        }
+
+        if (this.testSetUpData.contentTypeforTest.contentType === this.testSetUpData.validContentTypeList.secureStats)
+        {
+            await this.VerifySecureStatisticsAsAnon({ edited });
         }
     }
 
@@ -949,7 +954,7 @@ export class AnonymousHelper
                     {
                         await seeAllPublicationsLink.click();
                     }
-                    
+
                     // enter title into field with the id 'edit-search-publications--2'
                     await this.page.fill('#edit-search-publications--2', title);
                     // click the input field with the id edit-submit-publication-search--2
@@ -1015,6 +1020,115 @@ export class AnonymousHelper
                 await openLinkContaining(researchTopic);
             }
             await verifySecureMarketTopicListing();
+        }
+    }
+
+    // Unique Secure Statistics verification for anonymous users
+    async VerifySecureStatisticsAsAnon({ edited }: ContentEdited)
+    {
+        await this.testSteps.LogInfo('----- Verifying Secure Statistics Topics -----');
+        const secureStatistics = this.testData.SecureStatistics;
+        const title = edited ? secureStatistics.titleEdited : secureStatistics.title;
+        const statistics = edited ? this.testData.Publication.statisticsEdited : this.testData.Publication.statistics;
+        const research = edited ? this.testData.Publication.researchEdited : this.testData.Publication.research;
+        const isPublished = this.testSetUpData.moderationStateForTest.moderationState === this.testSetUpData.validModerationStates.published;
+        const openLinkContaining = async (text: string, exact = false) =>
+        {
+            const link = exact
+                ? this.page.getByRole('link', { name: text, exact: true })
+                : this.page.getByRole('link').filter({ hasText: text }).first();
+
+            await this.testSteps.LogInfo(`Opening link containing text: "${text}"`);
+
+            await expect(link).toBeVisible();
+            await link.click();
+        };
+        const verifySecureStatisticsTopicListing = async () =>
+        {
+            const secureStatisticsLink = this.page.getByRole('link').filter({ hasText: title }).first();
+            if (isPublished)
+            {
+                await this.testSteps.LogInfo(`Verifying published secure statistics "${title}" is visible`);
+                try
+                {
+                    await expect(secureStatisticsLink).toBeVisible();
+                }
+                catch
+                {
+                    const seeAllPublicationsLink = this.page.getByRole('link', {
+                        name: 'See all publications in this topic',
+                        exact: true
+                    });
+                    if (await seeAllPublicationsLink.isVisible())
+                    {
+                        await seeAllPublicationsLink.click();
+                    }
+
+                    // enter title into field with the id 'edit-search-publications--2'
+                    await this.page.fill('#edit-search-publications--2', title);
+                    // click the input field with the id edit-submit-publication-search--2
+                    await this.page.click('#edit-submit-publication-search--2');
+                    await expect(secureStatisticsLink).toBeVisible();
+                }
+                await secureStatisticsLink.click();
+                await this.verificationHelper.verifyChosenContent({ edited });
+            }
+            else
+            {
+                await this.testSteps.LogInfo(`Verifying unpublished secure statistics "${title}" is not visible`);
+                try
+                {
+                    await expect(secureStatisticsLink).toBeHidden();
+                }
+                catch
+                {
+                    await this.page.reload();
+                    await expect(secureStatisticsLink).toBeHidden();
+                }
+            }
+        };
+
+        if (statistics.length > 0 && statistics[0] !== '- None -')
+        {
+            await this.testSteps.LogInfo('----- Verifying Secure Market via Statistics -----');
+            await this.homePage.navigateToHome();
+            if (edited)
+            {
+                await openLinkContaining('Statistics and Research');
+                for (const statistic of statistics)
+                {
+                    await openLinkContaining(statistic);
+                }
+            }
+            else
+            {
+                await openLinkContaining(`${statistics[0]} ${statistics[1]}`);
+                await openLinkContaining('Census Information');
+                await openLinkContaining(`${statistics[2]} Find information`);
+                for (const statistic of statistics.slice(3))
+                {
+                    await openLinkContaining(statistic);
+                }
+            }
+            await verifySecureStatisticsTopicListing();
+        }
+
+        if (research.length > 0 && research[0] !== '- None -')
+        {
+            await this.testSteps.LogInfo('----- Verifying Secure Market via Research and support -----');
+            await this.homePage.navigateToHome();
+            await this.homePage.enterContentTitleInSearch(research[0]);
+            await this.homePage.clickSearchButton();
+            const researchLink = this.page.getByRole('link').filter({
+                has: this.page.getByRole('heading', { name: research[0], exact: true })
+            });
+            await expect(researchLink).toBeVisible();
+            await researchLink.click();
+            for (const researchTopic of research.slice(1))
+            {
+                await openLinkContaining(researchTopic);
+            }
+            await verifySecureStatisticsTopicListing();
         }
     }
 

@@ -58,6 +58,7 @@ test.describe('Profile Author Tests', { tag: ['@regression', '@profile', '@autho
 
       await profileHelper.editProfile({
         preview: true,
+        dropoff: true,
       });
 
       await anonymousHelper.searchAsAnon({ edited: true });
@@ -382,7 +383,8 @@ test.describe('Profile Supervisor Tests', { tag: ['@regression', '@profile', '@s
 
     // edit profile
     await profileHelper.editProfile({
-      preview: true
+      preview: true,
+      dropoff: true
     });
 
     // moderating edited content to published

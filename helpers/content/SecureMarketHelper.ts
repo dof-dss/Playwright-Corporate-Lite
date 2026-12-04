@@ -22,6 +22,7 @@ export interface SecureMarketSaveOptions
 export interface SecureMarketEditOptions
 {
     preview: boolean;
+    dropoff?: boolean;
 }
 
 export interface SecureMarketDeleteOptions
@@ -121,6 +122,16 @@ export class SecureMarketHelper
         await this.secureMarketNodePage.secureMarketNodeURLCheck();
         await this.moderationSideBar.openModerationSideBar();
         await this.moderationSideBar.clickEditContentButton();
+
+        if (options.dropoff)
+        {
+            await this.createPage.clickPreviewButton();
+            await this.previewPage.performURLCheck();
+            await this.secureMarketNodePage.verifySecureMarket();
+            await this.previewPage.clickBackToContentEdittingButton();
+            await this.secureMarketEditPage.returnFromPreviewSecureMarketPageURLCheck();
+        }
+
         await this.secureMarketEditPage.editSecureMarketForm({
             secureMarketTitle: this.testData.SecureMarket.titleEdited,
             revisionLogMessage: this.testData.SecureMarket.revisionlogEdited,

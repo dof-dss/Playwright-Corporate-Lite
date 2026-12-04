@@ -25,6 +25,7 @@ export interface SaveOptions
 export interface EditSaveOptions
 {
     preview: boolean;
+    dropoff?: boolean;
     addSecondAreaOfExpertise?: boolean;
     addSecondService?: boolean;
 };
@@ -144,6 +145,15 @@ export class ArticleHelper
         await this.moderationSideBar.openModerationSideBar();
         // click edit content
         await this.moderationSideBar.clickEditContentButton();
+
+        if (options.dropoff)
+        {
+            await this.createPage.clickPreviewButton();
+            await this.previewPage.performURLCheck();
+            await this.articleNodePage.verifyArticle({});
+            await this.previewPage.clickBackToContentEdittingButton();
+            await this.articleEditPage.returnFromPreviewArticlePageURLCheck();
+        }
 
         // complete article form using edit isolated test data 
         await this.articleEditPage.editArticleForm({

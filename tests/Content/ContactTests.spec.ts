@@ -61,7 +61,8 @@ test.describe('Contact Author Tests', { tag: ['@regression', '@contact', '@autho
 
       // edit contact
       await contactHelper.editContact({
-        preview: true
+        preview: true,
+        dropoff: true
       });
 
       // searching as anon to ensure edited content is not viewable as draft
@@ -400,7 +401,8 @@ test.describe('Contact Supervisor Tests', { tag: ['@regression', '@contact', '@s
 
     // edit contact
     await contactHelper.editContact({
-      preview: true
+      preview: true,
+      dropoff: true
     });
 
     // moderating edited content to published

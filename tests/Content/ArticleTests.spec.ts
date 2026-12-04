@@ -65,6 +65,7 @@ test.describe('Article Author Tests', { tag: ['@regression', '@article', '@autho
       // edit article
       await articleHelper.editArticle({
         preview: true,
+        dropoff: true,
         addSecondAreaOfExpertise: true,
         addSecondService: true,
       });
@@ -443,6 +444,7 @@ test.describe('Article Supervisor Tests', { tag: ['@regression', '@article', '@s
     // edit article
     await articleHelper.editArticle({
       preview: true,
+      dropoff: true,
       addSecondAreaOfExpertise: true,
       addSecondService: true,
     });

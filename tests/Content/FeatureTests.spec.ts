@@ -140,7 +140,8 @@ test.describe('Feature Author Tests', { tag: ['@regression', '@feature', '@autho
 
     // edit feature
     await featureHelper.editFeature({
-      preview: true
+      preview: true,
+      dropoff: true
     });
 
     await featureHelper.AddFeatureContentCampaignsToHomePage(false);
@@ -181,7 +182,8 @@ test.describe('Feature Author Tests', { tag: ['@regression', '@feature', '@autho
 
     // edit feature
     await featureHelper.editFeature({
-      preview: true
+      preview: true,
+      dropoff: true
     });
 
    await featureHelper.AddFeatureContentDocumentsToHomePage(false);
@@ -222,7 +224,8 @@ test.describe('Feature Author Tests', { tag: ['@regression', '@feature', '@autho
 
     // edit feature
     await featureHelper.editFeature({
-      preview: true
+      preview: true,
+      dropoff: true
     });
     await featureHelper.AddFeatureContentDocumentsToHomePage(false);
     // searching as anon to ensure content is not viewable as draft
@@ -853,7 +856,8 @@ test.describe('Feature Supervisor Tests', { tag: ['@regression', '@feature', '@s
 
     // edit feature
     await featureHelper.editFeature({
-      preview: false
+      preview: false,
+      dropoff: true
     });
 
     // moderating to Published
@@ -911,7 +915,8 @@ test.describe('Feature Supervisor Tests', { tag: ['@regression', '@feature', '@s
 
     // edit feature
     await featureHelper.editFeature({
-      preview: false
+      preview: false,
+      dropoff: true
     });
 
     // moderating to Published
@@ -969,7 +974,8 @@ test.describe('Feature Supervisor Tests', { tag: ['@regression', '@feature', '@s
 
     // edit feature
     await featureHelper.editFeature({
-      preview: false
+      preview: false,
+      dropoff: true
     });
 
     // moderating to Published

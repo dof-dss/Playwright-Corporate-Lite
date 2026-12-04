@@ -61,7 +61,8 @@ test.describe('Secure Market Author Tests', { tag: ['@regression', '@secureMarke
 
       // edit Secure Market
       await secureMarketHelper.editSecureMarket({
-        preview: true
+        preview: true,
+        dropoff: true
       });
 
       // searching as anon to ensure edited content is not viewable as draft
@@ -424,7 +425,8 @@ test.describe('Secure Market Supervisor Tests', { tag: ['@regression', '@Secure 
 
     // edit Secure Market
     await secureMarketHelper.editSecureMarket({
-      preview: true
+      preview: true,
+      dropoff: true
     });
 
     // moderating edited content to published

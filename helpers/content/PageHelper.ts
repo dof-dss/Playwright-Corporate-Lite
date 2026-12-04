@@ -20,6 +20,7 @@ export interface SaveOptions
 export interface EditSaveOptions
 {
     preview: boolean;
+    dropoff?: boolean;
 }
 
 export interface DeleteOptions
@@ -106,6 +107,15 @@ export class PageHelper
         await this.pageNodePage.verifyPage();
         await this.moderationSideBar.openModerationSideBar();
         await this.moderationSideBar.clickEditContentButton();
+
+        if (options.dropoff)
+        {
+            await this.createPages.clickPreviewButton();
+            await this.previewPage.performURLCheck();
+            await this.pageNodePage.verifyPage();
+            await this.previewPage.clickBackToContentEdittingButton();
+            await this.pageEditPage.returnFromPreviewPagePageURLCheck();
+        }
 
         await this.pageEditPage.editPageForm({
             pageTitle: this.testData.Page.titleEdited,

@@ -22,6 +22,7 @@ export type SaveOptions = {
 
 export type EditSaveOptions = {
     preview: boolean;
+    dropoff?: boolean;
 };
 
 export type DeleteOptions = {
@@ -137,6 +138,15 @@ export class GalleryHelper
         await this.moderationSideBar.openModerationSideBar();
         // click edit content
         await this.moderationSideBar.clickEditContentButton();
+
+        if (options.dropoff)
+        {
+            await this.createPage.clickPreviewButton();
+            await this.previewPage.performURLCheck();
+            await this.galleryNodePage.verifyGallery({ preview: true });
+            await this.previewPage.clickBackToContentEdittingButton();
+            await this.galleryEditPage.returnFromPreviewGalleryPageURLCheck();
+        }
 
         // complete gallery form using edit isolated test data 
         await this.galleryEditPage.editGalleryForm({

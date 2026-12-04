@@ -22,6 +22,7 @@ export interface SaveOptions
 export interface EditSaveOptions
 {
     preview: boolean;
+    dropoff?: boolean;
     existingDocumentName?: string;
 };
 
@@ -131,6 +132,15 @@ export class PublicationHelper
         await this.moderationSideBar.openModerationSideBar();
         // click edit content
         await this.moderationSideBar.clickEditContentButton();
+
+        if (options.dropoff)
+        {
+            await this.createPage.clickPreviewButton();
+            await this.previewPage.performURLCheck();
+            await this.publicationNodePage.verifyPublication({});
+            await this.previewPage.clickBackToContentEdittingButton();
+            await this.publicationEditPage.returnFromPreviewPublicationPageURLCheck();
+        }
 
         // complete publication form using edit isolated test data 
         await this.publicationEditPage.editPublicationForm({

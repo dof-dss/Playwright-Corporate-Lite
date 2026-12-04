@@ -21,6 +21,7 @@ export interface SaveOptions
 export interface EditSaveOptions
 {
     preview: boolean;
+    dropoff?: boolean;
 };
 
 export interface DeleteOptions
@@ -112,6 +113,15 @@ export class ProfileHelper
 
         await this.moderationSideBar.openModerationSideBar();
         await this.moderationSideBar.clickEditContentButton();
+
+        if (options.dropoff)
+        {
+            await this.createPage.clickPreviewButton();
+            await this.previewPage.performURLCheck();
+            await this.profileNodePage.verifyProfile();
+            await this.previewPage.clickBackToContentEdittingButton();
+            await this.profileEditPage.returnFromPreviewProfilePageURLCheck();
+        }
 
         await this.profileEditPage.editProfileForm({
             profileTitle: this.testData.Profile.titleEdited,

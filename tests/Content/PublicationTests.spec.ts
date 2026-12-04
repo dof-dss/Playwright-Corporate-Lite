@@ -61,7 +61,8 @@ test.describe('Publication Author Tests', { tag: ['@regression', '@publication',
 
       // edit publication
       await publicationHelper.editPublication({
-        preview: true
+        preview: true,
+        dropoff: true
       });
 
       // searching as anon to ensure edited content is not viewable as draft
@@ -428,7 +429,8 @@ test.describe('Publication Supervisor Tests', { tag: ['@regression', '@publicati
 
     // edit publication
     await publicationHelper.editPublication({
-      preview: true
+      preview: true,
+      dropoff: true
     });
 
     // moderating edited content to published

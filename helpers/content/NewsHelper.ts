@@ -23,6 +23,7 @@ export interface SaveOptions
 export interface EditSaveOptions
 {
     preview: boolean;
+    dropoff?: boolean;
 };
 
 export interface DeleteOptions
@@ -141,6 +142,15 @@ export class NewsHelper
         await this.moderationSideBar.openModerationSideBar();
         // click edit content
         await this.moderationSideBar.clickEditContentButton();
+
+        if (options.dropoff)
+        {
+            await this.createPage.clickPreviewButton();
+            await this.previewPage.performURLCheck();
+            await this.newsNodePage.verifyNews({});
+            await this.previewPage.clickBackToContentEdittingButton();
+            await this.newsEditPage.returnFromPreviewNewsPageURLCheck();
+        }
 
         // complete news form using edit isolated test data 
         await this.newsEditPage.editNewsForm({
