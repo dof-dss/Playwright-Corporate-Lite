@@ -10,6 +10,7 @@ import { ContactHelper } from '@helpers/content/ContactHelper';
 import { NewsHelper } from '@helpers/content/NewsHelper';
 import { PublicationHelper } from '@helpers/content/PublicationHelper';
 import { SecureMarketHelper } from '@helpers/content/SecureMarketHelper';
+import { SecureStatisticsHelper } from '@helpers/content/SecureStatisticsHelper';
 import { GalleryHelper } from '@helpers/content/GalleryHelper';
 import { ContentModerationHelper } from '@helpers/general/ContentModerationHelper';
 import { AnonymousHelper } from '@helpers/general/AnonymousHelper';
@@ -38,6 +39,7 @@ type MyFixtures = {
     newsHelper: NewsHelper;
     publicationHelper: PublicationHelper;
     secureMarketHelper: SecureMarketHelper;
+    secureStatisticsHelper: SecureStatisticsHelper;
     galleryHelper: GalleryHelper;
     contactHelper: ContactHelper;
     linkHelper: LinkHelper;
@@ -109,6 +111,10 @@ export const test = base.extend<MyFixtures>({
         freshDataForContent.Publication.titleEdited = freshDataForContent.Publication.titleEdited + ' - ' + uniqueId;
         freshDataForContent.Feature.title = freshDataForContent.Feature.title + ' - ' + uniqueId;
         freshDataForContent.Feature.titleEdited = freshDataForContent.Feature.titleEdited + ' - ' + uniqueId;
+        freshDataForContent.SecureMarket.title = freshDataForContent.SecureMarket.title + ' - ' + uniqueId;
+        freshDataForContent.SecureMarket.titleEdited = freshDataForContent.SecureMarket.titleEdited + ' - ' + uniqueId;
+        freshDataForContent.SecureStatistics.title = freshDataForContent.SecureStatistics.title + ' - ' + uniqueId;
+        freshDataForContent.SecureStatistics.titleEdited = freshDataForContent.SecureStatistics.titleEdited + ' - ' + uniqueId;
 
         await use(freshDataForContent);
     },
@@ -165,6 +171,10 @@ export const test = base.extend<MyFixtures>({
     secureMarketHelper: async ({ page, testSetUpData, testData }, use) =>
     {
         await use(new SecureMarketHelper(page, testSetUpData, testData));
+    },
+    secureStatisticsHelper: async ({ page, testSetUpData, testData }, use) =>
+    {
+        await use(new SecureStatisticsHelper(page, testSetUpData, testData));
     },
     consultationHelper: async ({ page, testSetUpData, testData }, use) =>
     {

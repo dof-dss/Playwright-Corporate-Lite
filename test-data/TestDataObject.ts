@@ -30,20 +30,31 @@ export const TestSetUpData = {
   validUserList: {
     author_username: process.env.AUTHOR_USERNAME!,
     author_password: process.env.AUTHOR_PASSWORD!,
+
     supervisor_username: process.env.SUPERVISOR_USERNAME!,
     supervisor_password: process.env.SUPERVISOR_PASSWORD!,
+
     editor_username: process.env.EDITOR_USERNAME!,
     editor_password: process.env.EDITOR_PASSWORD!,
+
     homepage_supervisor_username: process.env.HOMEPAGE_SUPERVISOR_USERNAME!,
     homepage_supervisor_password: process.env.HOMEPAGE_SUPERVISOR_PASSWORD!,
+
+    secure_stats_author_username: process.env.SECURE_STATS_AUTHOR_USERNAME!,
+    secure_stats_author_password: process.env.SECURE_STATS_AUTHOR_PASSWORD!,
+
     secure_stats_supervisor_username: process.env.SECURE_STATS_SUPERVISOR_USERNAME!,
     secure_stats_supervisor_password: process.env.SECURE_STATS_SUPERVISOR_PASSWORD!,
+
     secure_market_author_username: process.env.SECURE_MARKET_AUTHOR_USERNAME!,
     secure_market_author_password: process.env.SECURE_MARKET_AUTHOR_PASSWORD!,
+
     secure_market_supervisor_username: process.env.SECURE_MARKET_SUPERVISOR_USERNAME!,
     secure_market_supervisor_password: process.env.SECURE_MARKET_SUPERVISOR_PASSWORD!,
+
     publication_series_super_username: process.env.PUBLICATION_SERIES_SUPER_USERNAME!,
     publication_series_super_password: process.env.PUBLICATION_SERIES_SUPER_PASSWORD!,
+
     admin_username: process.env.ADMIN_USERNAME!,
     admin_password: process.env.ADMIN_PASSWORD!
   },
@@ -70,7 +81,7 @@ export const TestSetUpData = {
     publicationExternalLink: 'Publication External Link',
     researcherProfile: 'Researcher profile',
     secureStats: 'Secure statistics',
-        secureStatsExternalLink: 'Secure statistics External Link',
+    secureStatsExternalLink: 'Secure statistics External Link',
     secureMarket: 'Secure - market sensitive statistics',
     secureMarketExternalLink: 'Secure Market External Link',
 
@@ -595,6 +606,27 @@ export const TestData = {
     summaryEdited: 'This is edited Secure Market summary',
     body: 'This is new Secure Market body',
     bodyEdited: 'This is edited Secure Market body',
+    externalPublication: 'https://www.nidirect.gov.uk',
+    externalPublicationEdited: 'https://www.bbc.co.uk',
+    linkText: 'NI Direct',
+    linkTextEdited: 'BBC News',
+  },
+
+  SecureStatistics: {
+    title: 'Automated Test - New sample Secure Statistics title' + ' - ' + getTimestamp(),
+    titleEdited: 'Automated Test - Edited sample Secure Statistics title' + ' - ' + getTimestamp(),
+    revisionlog: 'This is an automated revision log message',
+    revisionlogEdited: 'This is an edited automated revision log message',
+    publishedDate: formattedStartDate,
+    publishedDateEdited: formattedStarDateEdited,
+    publicationTypes: ['Circulars'],
+    publicationTypesEdited: ['Consultation reports'],
+    publicationSeries: 'Annual Business Inquiry',
+    publicationSeriesEdited: 'Northern Ireland economic trade statistics',
+    summary: 'This is new Secure Statistics summary',
+    summaryEdited: 'This is edited Secure Statistics summary',
+    body: 'This is new Secure Statistics body',
+    bodyEdited: 'This is edited Secure Statistics body',
     externalPublication: 'https://www.nidirect.gov.uk',
     externalPublicationEdited: 'https://www.bbc.co.uk',
     linkText: 'NI Direct',
