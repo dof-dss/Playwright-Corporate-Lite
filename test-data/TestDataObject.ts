@@ -1,5 +1,6 @@
 import { GalleryImageValues } from "@poms/base-pages/UploadMedia";
 import { LINK_TYPES } from '@poms/content-pages/Link/LinkCreatePage';
+import type { ResearcherProfileSaveData } from '@poms/content-pages/ResearcherProfile/ResearcherProfileCreatePage';
 
 export const TestSetUpData = {
   // QA Accounts Managment
@@ -538,6 +539,92 @@ export const TestData = {
     bodyEdited: 'This is a edited Profile body content',
     summary: 'This is a new Profile summary',
     summaryEdited: 'This is a edited Profile summary',
+  },
+
+  ResearcherProfile: {
+      researcherTitle: 'Mr',
+      researcherTitleEdited: 'Mrs',
+
+      firstName: 'Automated New',
+      firstNameEdited: 'Automated Edited',
+
+      surname: 'Surname Researcher New',
+      surnameEdited: 'Surname Researcher Edited',
+
+      pronouns: 'He/Him',
+      pronounsEdited: 'She/Her',
+
+      jobPosition: 'Lead scientist New',
+      jobPositionEdited: 'Lead scientist Edited',
+
+      jobTitle: 'Researcher New',
+      jobTitleEdited: 'Researcher Edited',
+
+      location: 'AFBI site',
+      locationEdited: 'Ship',
+
+      expertiseExperience: 'New expertise and experience',
+      expertiseExperienceEdited: 'Edited expertise and experience',
+
+      researchInterests: 'New research interests',
+      researchInterestsEdited: 'Edited research interests',
+
+      keywords: ['Science strategy 1'],
+      keywordsEdited: ['Science strategy 2'],
+
+      additionalKeywords: 'New keywords',
+      additionalKeywordsEdited: 'edited keywords',
+
+      phdSupervisionsCurrent: '1',
+      phdSupervisionsCurrentEdited: '3',
+
+      phdSupervisionsTotal: '2',
+      phdSupervisionsTotalEdited: '4',
+
+      affiliationsAndAwards: 'New affiliations and awards',
+      affiliationsAndAwardsEdited: 'Edited affiliations and awards',
+      
+      recentProjects: [
+        { url: 'https://example.com/projects/1', linkText: 'Project 1' },
+        { url: 'https://example.com/projects/2', linkText: 'Project 2' },
+        { url: 'https://example.com/projects/3', linkText: 'Project 3' },
+        { url: 'https://example.com/projects/4', linkText: 'Project 4' },
+        { url: 'https://example.com/projects/5', linkText: 'Project 5' }
+      ] satisfies ResearcherProfileSaveData['recentProjects'],
+
+      recentProjectsEdited: [
+        { url: 'https://example.com/edited-projects/1', linkText: 'Edited project 1' },
+        { url: 'https://example.com/edited-projects/2', linkText: 'Edited project 2' },
+        { url: 'https://example.com/edited-projects/3', linkText: 'Edited project 3' },
+        { url: 'https://example.com/edited-projects/4', linkText: 'Edited project 4' },
+        { url: 'https://example.com/edited-projects/5', linkText: 'Edited project 5' }
+      ] satisfies ResearcherProfileSaveData['recentProjects'],
+
+      phone: '+441111111111',
+      phoneEdited: '+442222222222',
+
+      mobile: '+447111111111',
+      mobileEdited: '+447222222222',
+
+      email: 'researcher-new@example.com',
+      emailEdited: 'researcher-edited@example.com',
+
+      linkedIn: 'https://www.linkedin.com/example',
+      linkedInEdited: 'https://www.linkedin.com/example-edited',
+      facebook: 'https://www.facebook.com/example',
+      facebookEdited: 'https://www.facebook.com/example-edited',
+      instagram: 'https://www.instagram.com/example',
+      instagramEdited: 'https://www.instagram.com/example-edited',
+      x: 'https://x.com/example',
+      xEdited: 'https://x.com/example-edited',
+      orcid: '1234567812345678',
+      orcidEdited: '8765432187654321',
+      researchGate: 'https://www.researchgate.net/profile/example',
+      researchGateEdited: 'https://www.researchgate.net/profile/example-edited',
+      googleScholar: 'https://scholar.google.com/example',
+      googleScholarEdited: 'https://scholar.google.com/example-edited',
+      revisionLogMessage: 'This is an automated revision log message',
+      revisionLogMessageEdited: 'This is an edited automated revision log message'
   },
 
   Publication: {

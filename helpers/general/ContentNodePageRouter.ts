@@ -9,6 +9,7 @@ import { GalleryNodePage } from '@poms/content-pages/Gallery/GalleryNodePage';
 import { NewsNodePage } from '@poms/content-pages/News/NewsNodePage';
 import { PublicationNodePage } from '@poms/content-pages/Publication/PublicationNodePage';
 import { ProfileNodePage } from '@poms/content-pages/Profile/ProfileNodePage';
+import { ResearcherProfileNodePage } from '@poms/content-pages/ResearcherProfile/ResearcherProfileNodePage';
 
 export class ContentNodePageRouter
 {
@@ -20,6 +21,7 @@ export class ContentNodePageRouter
     private readonly newsNodePage: NewsNodePage;
     private readonly publicationNodePage: PublicationNodePage;
     private readonly profileNodePage: ProfileNodePage;
+    private readonly researcherProfileNodePage: ResearcherProfileNodePage;
 
     constructor(
         private page: Page,
@@ -35,6 +37,7 @@ export class ContentNodePageRouter
         this.newsNodePage = new NewsNodePage(page, testSetUpData, testData);
         this.publicationNodePage = new PublicationNodePage(page, testSetUpData, testData);
         this.profileNodePage = new ProfileNodePage(page, testSetUpData, testData);
+        this.researcherProfileNodePage = new ResearcherProfileNodePage(page, testSetUpData, testData);
     }
 
     async verifyNodeURL(contentType: string): Promise<void>
@@ -81,6 +84,11 @@ export class ContentNodePageRouter
             case this.testSetUpData.validContentTypeList.profile:
                 {
                     await this.profileNodePage.profileNodeURLCheck();
+                    break;
+                }
+            case this.testSetUpData.validContentTypeList.researcherProfile:
+                {
+                    await this.researcherProfileNodePage.researcherProfileNodeURLCheck();
                     break;
                 }
             case this.testSetUpData.validContentTypeList.publication:

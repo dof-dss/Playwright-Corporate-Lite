@@ -7,10 +7,12 @@ import { GalleryNodePage } from '@poms/content-pages/Gallery/GalleryNodePage';
 import { NewsNodePage } from '@poms/content-pages/News/NewsNodePage';
 import { PublicationNodePage } from '@poms/content-pages/Publication/PublicationNodePage';
 import { ProfileNodePage } from '@poms/content-pages/Profile/ProfileNodePage';
+import { ResearcherProfileNodePage } from '@poms/content-pages/ResearcherProfile/ResearcherProfileNodePage';
 import { ContentNodePageRouter } from '@helpers/general/ContentNodePageRouter';
 import { ContactNodePage } from '@poms/content-pages/Contact/ContactNodePage';
 import { LinkNodePage } from '@poms/content-pages/Link/LinkNodePage';
 import { PageNodePage } from '@poms/content-pages/Page/PageNodePage';
+import { test } from '@fixtures/MyFixtures';
 
 export interface ContentEdited
 {
@@ -28,6 +30,7 @@ export class VerificationHelper
     private readonly newsNodePage: NewsNodePage;
     private readonly publicationNodePage: PublicationNodePage;
     private readonly profileNodePage: ProfileNodePage;
+    private readonly researcherProfileNodePage: ResearcherProfileNodePage;
     private readonly linkNodePage: LinkNodePage;
     private readonly pageNodePage: PageNodePage;
     private readonly contentRouter: ContentNodePageRouter;
@@ -47,6 +50,7 @@ export class VerificationHelper
         this.newsNodePage = new NewsNodePage(this.page, this.testSetUpData, this.testData);
         this.publicationNodePage = new PublicationNodePage(this.page, this.testSetUpData, this.testData);
         this.profileNodePage = new ProfileNodePage(this.page, this.testSetUpData, this.testData);
+        this.researcherProfileNodePage = new ResearcherProfileNodePage(this.page, this.testSetUpData, testData);
         this.contactNodePage = new ContactNodePage(this.page, this.testSetUpData, this.testData);
         this.linkNodePage = new LinkNodePage(this.page, this.testSetUpData, this.testData);
         this.pageNodePage = new PageNodePage(this.page, this.testSetUpData, this.testData);
@@ -195,6 +199,17 @@ export class VerificationHelper
                 else
                 {
                     await this.profileNodePage.verifyEditedProfile();
+                }
+                break;
+            }
+            case this.testSetUpData.validContentTypeList.researcherProfile: {
+                if (edited)
+                {
+                    await this.researcherProfileNodePage.verifyEditedResearcherProfile();
+                }
+                else
+                {
+                    await this.researcherProfileNodePage.verifyResearcherProfile();
                 }
                 break;
             }

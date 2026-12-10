@@ -10,6 +10,7 @@ import { GalleryComparePage } from '@poms/content-pages/Gallery/GalleryComparePa
 import { NewsComparePage } from '@poms/content-pages/News/NewsComparePage';
 import { PublicationComparePage } from '@poms/content-pages/Publication/PublicationComparePage';
 import { ProfileComparePage } from '@poms/content-pages/Profile/ProfileComparePage';
+import { ResearcherProfileComparePage } from '@poms/content-pages/ResearcherProfile/ResearcherProfileComparePage';
 import { DeleteRevisionsPage } from '@poms/base-pages/DeleteRevisionsPage';
 import { RevertRevisionsPage } from '@poms/base-pages/RevertRevisionsPage';
 import { VerificationHelper } from './VerificationHelper';
@@ -45,6 +46,7 @@ export class RevisionHelper
     readonly newsComparePage: NewsComparePage;
     readonly publicationComparePage: PublicationComparePage;
     readonly profileComparePage: ProfileComparePage;
+    readonly researcherProfileComparePage: ResearcherProfileComparePage;
     readonly secureMarketsComparePage: SecureMarketsComparePage;
     readonly pageComparePage: PageComparePage;
     readonly deleteRevisionsPage: DeleteRevisionsPage;
@@ -70,6 +72,7 @@ export class RevisionHelper
         this.newsComparePage = new NewsComparePage(page, this.testSetUpData, this.testdata);
         this.publicationComparePage = new PublicationComparePage(page, this.testSetUpData, this.testdata);
         this.profileComparePage = new ProfileComparePage(page, this.testSetUpData, this.testdata);
+        this.researcherProfileComparePage = new ResearcherProfileComparePage(page, this.testSetUpData, this.testdata);
         this.secureMarketsComparePage = new SecureMarketsComparePage(page, this.testSetUpData, this.testdata);
         this.pageComparePage = new PageComparePage(page, this.testSetUpData, this.testdata);
         this.deleteRevisionsPage = new DeleteRevisionsPage(page);
@@ -123,6 +126,10 @@ export class RevisionHelper
             }
             case this.testSetUpData.validContentTypeList.profile: {
                 await this.profileComparePage.verifyCompareProfile();
+                break;
+            }
+            case this.testSetUpData.validContentTypeList.researcherProfile: {
+                await this.researcherProfileComparePage.verifyCompareResearcherProfile();
                 break;
             }
             case this.testSetUpData.validContentTypeList.page: {
@@ -323,6 +330,10 @@ export class RevisionHelper
                     break;
                 case this.testSetUpData.validContentTypeList.profile: {
                     this.testSetUpData.contentTitleforTest.contentTitle = this.testdata.Profile.title;
+                }
+                    break;
+                case this.testSetUpData.validContentTypeList.researcherProfile: {
+                    this.testSetUpData.contentTitleforTest.contentTitle = this.testdata.ResearcherProfile.surname;
                 }
                     break;
                 case this.testSetUpData.validContentTypeList.page: {
