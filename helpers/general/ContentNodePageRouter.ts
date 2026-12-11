@@ -5,6 +5,7 @@ import { expect } from '@playwright/test';
 import { ApplicationNodePage } from '@poms/content-pages/Application/ApplicationNodePage';
 import { ArticleNodePage } from '@poms/content-pages/Article/ArticleNodePage';
 import { ConsultationNodePage } from '@poms/content-pages/Consultation/ConsultationNodePage';
+import { DepartmentalInformationNodePage } from '@poms/content-pages/DepartmentalInformation/DepartmentalInformationNodePage';
 import { GalleryNodePage } from '@poms/content-pages/Gallery/GalleryNodePage';
 import { NewsNodePage } from '@poms/content-pages/News/NewsNodePage';
 import { PublicationNodePage } from '@poms/content-pages/Publication/PublicationNodePage';
@@ -17,6 +18,7 @@ export class ContentNodePageRouter
     private readonly applicationNodePage: ApplicationNodePage;
     private readonly articleNodePage: ArticleNodePage;
     private readonly consultationNodePage: ConsultationNodePage;
+    private readonly departmentalInformationNodePage: DepartmentalInformationNodePage;
     private readonly galleryNodePage: GalleryNodePage;
     private readonly newsNodePage: NewsNodePage;
     private readonly publicationNodePage: PublicationNodePage;
@@ -33,6 +35,7 @@ export class ContentNodePageRouter
         this.applicationNodePage = new ApplicationNodePage(page, testSetUpData, testData);
         this.articleNodePage = new ArticleNodePage(page, testSetUpData, testData);
         this.consultationNodePage = new ConsultationNodePage(page, testSetUpData, testData);
+        this.departmentalInformationNodePage = new DepartmentalInformationNodePage(page, testSetUpData, testData);
         this.galleryNodePage = new GalleryNodePage(page, testSetUpData, testData, galleryImageDetails);
         this.newsNodePage = new NewsNodePage(page, testSetUpData, testData);
         this.publicationNodePage = new PublicationNodePage(page, testSetUpData, testData);
@@ -64,6 +67,11 @@ export class ContentNodePageRouter
             case this.testSetUpData.validContentTypeList.contact:
                 {
                     //await this.contactNodePage.contactNodeURLCheck();
+                    break;
+                }
+            case this.testSetUpData.validContentTypeList.deptinfo:
+                {
+                    await this.departmentalInformationNodePage.departmentalInformationNodeURLCheck();
                     break;
                 }
             case this.testSetUpData.validContentTypeList.gallery:

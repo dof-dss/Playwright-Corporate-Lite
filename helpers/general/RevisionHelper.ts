@@ -6,6 +6,7 @@ import { ApplicationComparePage } from '@poms/content-pages/Application/Applicat
 import { ArticleComparePage } from '@poms/content-pages/Article/ArticleComparePage';
 import { ConsultationComparePage } from '@poms/content-pages/Consultation/ConsultationComparePage';
 import { ContactComparePage } from '@poms/content-pages/Contact/ContactComparePage';
+import { DepartmentalInformationComparePage } from '@poms/content-pages/DepartmentalInformation/DepartmentalInformationComparePage';
 import { GalleryComparePage } from '@poms/content-pages/Gallery/GalleryComparePage';
 import { NewsComparePage } from '@poms/content-pages/News/NewsComparePage';
 import { PublicationComparePage } from '@poms/content-pages/Publication/PublicationComparePage';
@@ -41,6 +42,7 @@ export class RevisionHelper
     readonly articleComparePage: ArticleComparePage;
     readonly consultationComparePage: ConsultationComparePage;
     readonly contactComparePage: ContactComparePage;
+    readonly departmentalInformationComparePage: DepartmentalInformationComparePage;
     readonly galleryComparePage: GalleryComparePage;
     readonly linkComparePage: LinkComparePage;
     readonly newsComparePage: NewsComparePage;
@@ -67,6 +69,7 @@ export class RevisionHelper
         this.articleComparePage = new ArticleComparePage(page, this.testSetUpData, this.testdata);
         this.consultationComparePage = new ConsultationComparePage(page, this.testSetUpData, this.testdata);
         this.contactComparePage = new ContactComparePage(page, this.testSetUpData, this.testdata);
+        this.departmentalInformationComparePage = new DepartmentalInformationComparePage(page, this.testSetUpData, this.testdata);
         this.galleryComparePage = new GalleryComparePage(page, this.testSetUpData, this.testdata);
         this.linkComparePage = new LinkComparePage(page, this.testSetUpData, this.testdata);
         this.newsComparePage = new NewsComparePage(page, this.testSetUpData, this.testdata);
@@ -106,6 +109,10 @@ export class RevisionHelper
             }
             case this.testSetUpData.validContentTypeList.contact: {
                 await this.contactComparePage.verifyCompareContact();
+                break;
+            }
+            case this.testSetUpData.validContentTypeList.deptinfo: {
+                await this.departmentalInformationComparePage.verifyCompareDepartmentalInformation();
                 break;
             }
             case this.testSetUpData.validContentTypeList.gallery: {
@@ -291,6 +298,10 @@ export class RevisionHelper
                 case this.testSetUpData.validContentTypeList.application: {
                     // reverting content tutle for test back to original revisions title
                     this.testSetUpData.contentTitleforTest.contentTitle = this.testdata.Application.title;
+                }
+                    break;
+                case this.testSetUpData.validContentTypeList.deptinfo: {
+                    this.testSetUpData.contentTitleforTest.contentTitle = this.testdata.DepartmentalInformation.title;
                 }
                     break;
                 case this.testSetUpData.validContentTypeList.article: {

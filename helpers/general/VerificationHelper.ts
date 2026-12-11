@@ -3,6 +3,7 @@ import { TestSetUpData, TestData, galleryImageDetails } from '../../test-data/Te
 import { ApplicationNodePage } from '@poms/content-pages/Application/ApplicationNodePage';
 import { ArticleNodePage } from '@poms/content-pages/Article/ArticleNodePage';
 import { ConsultationNodePage } from '@poms/content-pages/Consultation/ConsultationNodePage';
+import { DepartmentalInformationNodePage } from '@poms/content-pages/DepartmentalInformation/DepartmentalInformationNodePage';
 import { GalleryNodePage } from '@poms/content-pages/Gallery/GalleryNodePage';
 import { NewsNodePage } from '@poms/content-pages/News/NewsNodePage';
 import { PublicationNodePage } from '@poms/content-pages/Publication/PublicationNodePage';
@@ -25,6 +26,7 @@ export class VerificationHelper
     private readonly applicationNodePage: ApplicationNodePage;
     private readonly articleNodePage: ArticleNodePage;
     private readonly consultationNodePage: ConsultationNodePage;
+    private readonly departmentalInformationNodePage: DepartmentalInformationNodePage;
     private readonly contactNodePage: ContactNodePage;
     private readonly galleryNodePage: GalleryNodePage;
     private readonly newsNodePage: NewsNodePage;
@@ -46,6 +48,7 @@ export class VerificationHelper
         this.applicationNodePage = new ApplicationNodePage(this.page, this.testSetUpData, this.testData);
         this.articleNodePage = new ArticleNodePage(this.page, this.testSetUpData, this.testData);
         this.consultationNodePage = new ConsultationNodePage(this.page, this.testSetUpData, this.testData);
+        this.departmentalInformationNodePage = new DepartmentalInformationNodePage(this.page, this.testSetUpData, this.testData);
         this.galleryNodePage = new GalleryNodePage(this.page, this.testSetUpData, this.testData, galleryImageDetails);
         this.newsNodePage = new NewsNodePage(this.page, this.testSetUpData, this.testData);
         this.publicationNodePage = new PublicationNodePage(this.page, this.testSetUpData, this.testData);
@@ -131,6 +134,17 @@ export class VerificationHelper
                 {
                     await this.contactNodePage.verifyEditedContact({
                     });
+                }
+                break;
+            }
+            case this.testSetUpData.validContentTypeList.deptinfo: {
+                if (edited)
+                {
+                    await this.departmentalInformationNodePage.verifyEditedDepartmentalInformation();
+                }
+                else
+                {
+                    await this.departmentalInformationNodePage.verifyDepartmentalInformation();
                 }
                 break;
             }

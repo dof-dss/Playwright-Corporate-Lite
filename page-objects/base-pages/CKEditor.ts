@@ -18,6 +18,9 @@ export class CKEditor
     private readonly enterBeforeYouStart: Locator;
     private readonly enterBodyField: Locator;
     private readonly enterNoteToEditorField: Locator;
+    private readonly enterManagementAndStructure: Locator;
+    private readonly enterAccessToInformation: Locator;
+    private readonly enterContactInformation: Locator;
 
     // constructor
     constructor(
@@ -37,6 +40,9 @@ export class CKEditor
         this.enterBodyField = page.locator('#edit-body-wrapper').getByRole('textbox', { name: 'Rich Text Editor. Editing' });
         this.enterNoteToEditorField = page.locator('#edit-field-notes-to-editors-0-value')
             .or(page.locator('textarea[name="field_notes_to_editors[0][value]"]')).first();
+        this.enterManagementAndStructure = page.locator('#edit-body-wrapper').getByRole('textbox', { name: 'Rich Text Editor. Editing' });
+        this.enterAccessToInformation = page.locator('#edit-field-access-to-information-wrapper').getByRole('textbox', { name: 'Rich Text Editor. Editing' });
+        this.enterContactInformation = page.locator('#edit-field-contact-information-wrapper').getByRole('textbox', { name: 'Rich Text Editor. Editing' });
     }
 
 
@@ -89,6 +95,26 @@ export class CKEditor
     {
         await this.testSteps.LogInfo(`Entering "${noteToEditor}" into the Note to Editor field`);
         await this.enterNoteToEditorField.fill(noteToEditor);
+    }
+
+    // enter management and structure CKEditor
+    async enterCKEditorManagementAndStructure(managementAndStructure: string)
+    {
+        await this.testSteps.LogInfo(`Entering "${managementAndStructure}" into the Management and structure field`);
+        await this.enterManagementAndStructure.fill(managementAndStructure);
+    }
+
+    async enterCKEditorAccessToInformation(accessToInformation: string)
+    {
+        await this.testSteps.LogInfo(`Entering "${accessToInformation}" into the Access to information field`);
+        await this.enterAccessToInformation.fill(accessToInformation);
+    }
+
+    // enter contact information CKEditor
+    async enterCKEditorContactInformation(contactInformation: string)
+    {
+        await this.testSteps.LogInfo(`Entering "${contactInformation}" into the Contact information field`);
+        await this.enterContactInformation.fill(contactInformation);
     }
 
     // CK Editor Functionlity

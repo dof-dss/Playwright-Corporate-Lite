@@ -7,6 +7,7 @@ import { PageHelper } from '@helpers/content/PageHelper';
 import { ArticleHelper } from '@helpers/content/ArticleHelper';
 import { ConsultationHelper } from '@helpers/content/ConsultationHelper';
 import { ContactHelper } from '@helpers/content/ContactHelper';
+import { DepartmentalInformationHelper } from '@helpers/content/DepartmentalInformationHelper';
 import { NewsHelper } from '@helpers/content/NewsHelper';
 import { PublicationHelper } from '@helpers/content/PublicationHelper';
 import { SecureMarketHelper } from '@helpers/content/SecureMarketHelper';
@@ -43,6 +44,7 @@ type MyFixtures = {
     secureStatisticsHelper: SecureStatisticsHelper;
     galleryHelper: GalleryHelper;
     contactHelper: ContactHelper;
+    departmentalInformationHelper: DepartmentalInformationHelper;
     linkHelper: LinkHelper;
     featureHelper: FeatureHelper;
     contentModerationHelper: ContentModerationHelper;
@@ -101,6 +103,8 @@ export const test = base.extend<MyFixtures>({
         freshDataForContent.Article.titleEdited = freshDataForContent.Article.titleEdited + ' - ' + uniqueId;
         freshDataForContent.Contact.title = freshDataForContent.Contact.title + ' - ' + uniqueId;
         freshDataForContent.Contact.titleEdited = freshDataForContent.Contact.titleEdited + ' - ' + uniqueId;
+        freshDataForContent.DepartmentalInformation.title = freshDataForContent.DepartmentalInformation.title + ' - ' + uniqueId;
+        freshDataForContent.DepartmentalInformation.titleEdited = freshDataForContent.DepartmentalInformation.titleEdited + ' - ' + uniqueId;
         freshDataForContent.Consultation.title = freshDataForContent.Consultation.title + ' - ' + uniqueId;
         freshDataForContent.Consultation.titleEdited = freshDataForContent.Consultation.titleEdited + ' - ' + uniqueId;
         freshDataForContent.Link.title = freshDataForContent.Link.title + ' - ' + uniqueId;
@@ -187,6 +191,10 @@ export const test = base.extend<MyFixtures>({
     contactHelper: async ({ page, testSetUpData, testData }, use) =>
     {
         await use(new ContactHelper(page, testSetUpData, testData));
+    },
+    departmentalInformationHelper: async ({ page, testSetUpData, testData }, use) =>
+    {
+        await use(new DepartmentalInformationHelper(page, testSetUpData, testData));
     },
     linkHelper: async ({ page, testSetUpData, testData }, use) =>
     {

@@ -332,6 +332,21 @@ export const TestData = {
     LinkTextEdited: 'NI Direct External'
   },
 
+  DepartmentalInformation: {
+    title: 'Automated Test - New sample Departmental Information title' + ' - ' + getTimestamp(),
+    titleEdited: 'Automated Test - Edited sample Departmental Information title' + ' - ' + getTimestamp(),
+    revisionlog: 'This is an automated revision log message',
+    revisionlogEdited: 'This is an edited automated revision log message',
+    managementAndStructure: 'This is new departmental management and structure information',
+    managementAndStructureEdited: 'This is edited departmental management and structure information',
+    accessToInformation: 'This is new departmental access information',
+    accessToInformationEdited: 'This is edited departmental access information',
+    contactInformation: 'This is new departmental contact information',
+    contactInformationEdited: 'This is edited departmental contact information',
+    socialURL: 'https://www.nidirect.gov.uk',
+    socialURLEdited: 'https://www.nisra.gov.uk',
+  },
+
   Article: {
     title: 'Automated Test - New sample Article title' + ' - ' + getTimestamp(),
     titleEdited: 'Automated Test - Edited sample Article title' + ' - ' + getTimestamp(),
