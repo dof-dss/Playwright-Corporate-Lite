@@ -162,9 +162,26 @@ export class AnonymousHelper
             await this.VerifyAlertAsAnon({ edited });
         }
 
-        if (this.testSetUpData.contentTypeforTest.contentType === this.testSetUpData.validContentTypeList.article)
+        if (this.testSetUpData.contentTypeforTest.contentType === this.testSetUpData.validContentTypeList.article
+            && this.testSetUpData.urlForTest.url === this.testSetUpData.validTestURLList.afbi_url
+        )
         {
             await this.VerifyArticleAsAnon({ edited });
+        }
+
+
+                if (this.testSetUpData.contentTypeforTest.contentType === this.testSetUpData.validContentTypeList.article
+            && this.testSetUpData.urlForTest.url === this.testSetUpData.validTestURLList.etini_url
+        )
+        {
+            await this.VerifyArticleAsAnonETINI();
+        }
+
+        if (this.testSetUpData.contentTypeforTest.contentType === this.testSetUpData.validContentTypeList.article
+            && this.testSetUpData.urlForTest.url === this.testSetUpData.validTestURLList.hse_url
+        )
+        {
+            await this.VerifyArticleAsAnonHSE();
         }
 
         if (this.testSetUpData.contentTypeforTest.contentType === this.testSetUpData.validContentTypeList.consultation)
@@ -527,6 +544,72 @@ export class AnonymousHelper
 
             await this.page.getByRole('link', { name: 'Services', exact: true }).click();
             await expect(this.page.getByRole('heading', { name: 'Services', level: 1, exact: true })).toBeVisible();
+        }
+    }
+
+    async VerifyArticleAsAnonETINI()
+    {
+        await this.page.getByRole('link', { name: 'Inspection', exact: true }).click();
+        await expect(this.page.getByRole('heading', { name: 'Inspection', level: 1, exact: true })).toBeVisible();
+
+        await this.page.locator('a.card').filter({
+            has: this.page.getByRole('heading', { name: this.testData.Article.SitetopicETI, level: 2, exact: true })
+        }).click();
+        await expect(this.page.getByRole('heading', { name: this.testData.Article.SitetopicETI, level: 1, exact: true })).toBeVisible();
+
+         await this.page.locator('a.card').filter({
+            has: this.page.getByRole('heading', { name: this.testData.Article.Sitetopic2ETI, level: 2, exact: true })
+        }).click();
+        await expect(this.page.getByRole('heading', { name: this.testData.Article.Sitetopic2ETI, level: 1, exact: true })).toBeVisible();
+
+        if (this.testSetUpData.moderationStateForTest.moderationState === this.testSetUpData.validModerationStates.published)
+        {
+            await this.page.locator('.views-field-title').getByRole('link', { name: this.testData.Article.title, exact: true }).click();
+            await expect(this.page.getByRole('heading', { name: this.testData.Article.title, level: 1, exact: true })).toBeVisible();
+        }
+        else
+        {
+            await expect(this.page.getByRole('heading', { name: this.testData.Article.title, level: 1, exact: true })).toBeHidden();
+        }
+
+    }
+
+    async VerifyArticleAsAnonHSE()
+    {
+        await this.page.getByRole('link', { name: 'Industries and Topics', exact: true }).click();
+        await expect(this.page.getByRole('heading', { name: 'Industries and Topics', level: 1, exact: true })).toBeVisible();
+
+        await this.page.locator('a.card').filter({
+            has: this.page.getByRole('heading', { name: this.testData.Article.sitetopicHSE, level: 3, exact: true })
+        }).click();
+        await expect(this.page.getByRole('heading', { name: this.testData.Article.sitetopicHSE, level: 1, exact: true })).toBeVisible();
+
+        if (this.testSetUpData.moderationStateForTest.moderationState === this.testSetUpData.validModerationStates.published)
+        {
+            await this.page.locator('.views-field-title').getByRole('link', { name: this.testData.Article.title, exact: true }).click();
+            await expect(this.page.getByRole('heading', { name: this.testData.Article.title, level: 1, exact: true })).toBeVisible();
+        }
+        else
+        {
+            await expect(this.page.getByRole('heading', { name: this.testData.Article.title, level: 1, exact: true })).toBeHidden();
+        }
+
+        await this.page.getByRole('link', { name: 'Industries and Topics', exact: true }).click();
+        await expect(this.page.getByRole('heading', { name: 'Industries and Topics', level: 1, exact: true })).toBeVisible();
+
+        await this.page.locator('a.card').filter({
+            has: this.page.getByRole('heading', { name: this.testData.Article.sitetopic2HSE, level: 3, exact: true })
+        }).click();
+        await expect(this.page.getByRole('heading', { name: this.testData.Article.sitetopic2HSE, level: 1, exact: true })).toBeVisible();
+
+        if (this.testSetUpData.moderationStateForTest.moderationState === this.testSetUpData.validModerationStates.published)
+        {
+            await this.page.locator('.views-field-title').getByRole('link', { name: this.testData.Article.title, exact: true }).click();
+            await expect(this.page.getByRole('heading', { name: this.testData.Article.title, level: 1, exact: true })).toBeVisible();
+        }
+        else
+        {
+            await expect(this.page.getByRole('heading', { name: this.testData.Article.title, level: 1, exact: true })).toBeHidden();
         }
     }
 

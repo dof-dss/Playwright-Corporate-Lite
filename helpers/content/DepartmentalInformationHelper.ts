@@ -87,6 +87,8 @@ export class DepartmentalInformationHelper
             managementAndStructure: data.managementAndStructure,
             accessToInformation: data.accessToInformation,
             contactInformation: data.contactInformation,
+            addressSearch: data.addressSearch,
+            addressResult: data.addressResult,
             socialURL: data.socialURL
         });
         await this.createPages.chooseSaveAsType();
@@ -127,6 +129,8 @@ export class DepartmentalInformationHelper
             managementAndStructure: data.managementAndStructureEdited,
             accessToInformation: data.accessToInformationEdited,
             contactInformation: data.contactInformationEdited,
+            addressSearch: data.addressSearchEdited,
+            addressResult: data.addressResultEdited,
             socialURL: data.socialURLEdited
         });
         this.testSetUpData.contentTitleforTest.contentTitle = data.titleEdited;

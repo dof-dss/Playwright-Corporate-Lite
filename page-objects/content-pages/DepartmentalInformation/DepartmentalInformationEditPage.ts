@@ -15,6 +15,8 @@ export interface DepartmentalInformationEditSaveData
   managementAndStructure: string;
   accessToInformation: string;
   contactInformation: string;
+  addressSearch: string;
+  addressResult: string;
   socialURL: string;
 }
 
@@ -92,6 +94,16 @@ export class DepartmentalInformationEditPage
     await this.departmentalInformationTitleField.fill(departmentalInformationTitle);
   }
 
+  async selectAddress(addressSearch: string, addressResult: string)
+  {
+    await this.testSteps.LogInfo(`Searching for "${addressSearch}" and selecting "${addressResult}"`);
+    const addressField = this.page.getByRole('searchbox', { name: 'Enter Address' });
+    await addressField.click();
+    await addressField.pressSequentially(addressSearch);
+    await this.page.waitForTimeout(1000);
+    await this.page.getByText(addressResult, { exact: true }).click();
+  }
+
   // edit twitter URL
   async editTwitterURL(twitterURL: string)
   {
@@ -141,13 +153,16 @@ export class DepartmentalInformationEditPage
     await this.editDepartmentalInformationPageURLCheck();
     await this.editDepartmentalInformationTitle(data.departmentalInformationTitle);
     await this.createPages.enterRevisionLogMessage(data.revisionLogMessage);
-    await this.ckeditor.enterCKEditorManagementAndStructure(data.managementAndStructure);
-    await this.ckeditor.enterCKEditorAccessToInformation(data.accessToInformation);
-    await this.ckeditor.enterCKEditorContactInformation(data.contactInformation);
     await this.editTwitterURL(data.socialURL);
     await this.editFacebookURL(data.socialURL);
     await this.editYoutubeURL(data.socialURL);
     await this.editFlickrURL(data.socialURL);
     await this.editLinkedinURL(data.socialURL);
+    await this.ckeditor.enterCKEditorManagementAndStructure(data.managementAndStructure);
+    await this.ckeditor.enterCKEditorAccessToInformation(data.accessToInformation);
+    await this.ckeditor.enterCKEditorContactInformation(data.contactInformation);
+    await this.page.waitForTimeout(1000);
+    await this.selectAddress(data.addressSearch, data.addressResult);
+    await this.page.waitForTimeout(1000);
   }
 }

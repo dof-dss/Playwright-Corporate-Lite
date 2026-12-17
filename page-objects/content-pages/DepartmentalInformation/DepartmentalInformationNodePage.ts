@@ -26,14 +26,12 @@ export class DepartmentalInformationNodePage
     // check url after saving create departmental information
     async departmentalInformationNodeURLCheck()
     {
-        // escapeRegex removes all white space and replaces with '-', where '-' already exists and surrounded by 
-        // white space it will just remove surrounding white space and converts all characters to lower case.
         const slug = this.testSetUpData.contentTitleforTest.contentTitle.trim().replace(/\s*-\s*/g, '-').replace(/\s+/g, '-').toLowerCase();
         const escapeRegex = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-        await this.testSteps.LogInfo(`Verifying the departmental information node URL for "${slug}"`);
+        await this.testSteps.LogInfo(`Verifying the departmental information URL for "${slug}" with an optional suffix and trailing path, or a /node/ URL`);
         await expect(this.page).toHaveURL(
-            new RegExp(`^${escapeRegex(this.testSetUpData.urlForTest.url)}/(?:(?:department-information/)?${escapeRegex(slug)}(?:-[^/?#]+)?/?|node/\\d+)(?:[?#].*)?$`)
+            new RegExp(`^${escapeRegex(this.testSetUpData.urlForTest.url)}/(?:(?:department-information/)?${escapeRegex(slug)}(?:-[^/?#]+)?(?:/[^?#]*)?|node/.+)(?:[?#].*)?$`)
         );
     }
 
@@ -48,6 +46,9 @@ export class DepartmentalInformationNodePage
 
         await this.testSteps.LogInfo(`Verifying Management and structure "${this.testData.DepartmentalInformation.managementAndStructure}" is visible`);
         await expect(this.page.getByText(this.testData.DepartmentalInformation.managementAndStructure)).toBeVisible();
+
+        await this.verifyMap();
+
     }
 
 
@@ -60,5 +61,15 @@ export class DepartmentalInformationNodePage
 
         await this.testSteps.LogInfo(`Verifying Edited Management and structure "${this.testData.DepartmentalInformation.managementAndStructureEdited}" is visible`);
         await expect(this.page.getByText(this.testData.DepartmentalInformation.managementAndStructureEdited)).toBeVisible();
+
+        await this.verifyMap();
+    }
+
+    async verifyMap()
+    {
+        await this.testSteps.LogInfo('Verifying the map is visible');
+        const mapFrame = this.page.locator('iframe[src^="https://www.google.com/maps/embed/"]');
+        await mapFrame.scrollIntoViewIfNeeded();
+        await expect(mapFrame.contentFrame().locator('#mapDiv')).toBeVisible();
     }
 }

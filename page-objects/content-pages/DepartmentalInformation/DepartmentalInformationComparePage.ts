@@ -9,7 +9,7 @@ export class DepartmentalInformationComparePage
   constructor(
     private readonly page: Page,
     _testSetUpData: typeof TestSetUpData,
-    _testData: typeof TestData
+    private readonly testData: typeof TestData
   )
   {
     this.testSteps = new TestSteps();
@@ -28,11 +28,13 @@ export class DepartmentalInformationComparePage
     const comparison = this.page.getByRole('main').locator('.diff-responsive-table-wrapper');
 
     const title = comparison.locator('h2 a span');
-    await this.testSteps.LogInfo('Verifying "Edited" text has been added to the title');
+    await this.testSteps.LogInfo('Verifying "New" was removed and "Edited" was added to the title');
+    await expect(title.locator('del')).toHaveText('New');
     await expect(title.locator('ins')).toHaveText('Edited');
 
     const managementAndStructure = comparison.locator(':scope > div > p');
-    await this.testSteps.LogInfo('Verifying "edited" text has been added to Management and structure');
+    await this.testSteps.LogInfo('Verifying "new" was removed and "edited" was added to Management and structure');
+    await expect(managementAndStructure.locator('del')).toHaveText(/^\s*new\s*$/i);
     await expect(managementAndStructure.locator('ins')).toHaveText(/^\s*edited\s*$/i);
 
     await this.verifyChangedField('Access to information');
@@ -49,7 +51,8 @@ export class DepartmentalInformationComparePage
     const comparison = this.page.getByRole('main').locator('.diff-responsive-table-wrapper');
     const field = comparison.getByText(label, { exact: true }).locator('..');
 
-    await this.testSteps.LogInfo(`Verifying "edited" text has been added to "${label}"`);
+    await this.testSteps.LogInfo(`Verifying "new" was removed and "edited" was added to "${label}"`);
+    await expect(field.locator('del')).toHaveText(/^\s*new\s*$/i);
     await expect(field.locator('ins')).toHaveText(/^\s*edited\s*$/i);
   }
 
@@ -59,7 +62,9 @@ export class DepartmentalInformationComparePage
     const field = comparison.getByText(label, { exact: true }).locator('..');
 
     await this.testSteps.LogInfo(`Verifying removed and added links are shown in "${label}"`);
-    await expect(field.locator('del a')).toBeVisible();
-    await expect(field.locator('ins a')).toBeVisible();
+    await this.testSteps.LogInfo(`Verifying "${this.testData.DepartmentalInformation.socialURL}" was removed from "${label}"`);
+    await expect(field.locator('del a')).toContainText(this.testData.DepartmentalInformation.socialURL);
+    await this.testSteps.LogInfo(`Verifying "${this.testData.DepartmentalInformation.socialURLEdited}" was added for "${label}"`);
+    await expect(field.locator('ins a')).toContainText(this.testData.DepartmentalInformation.socialURLEdited);
   }
 }

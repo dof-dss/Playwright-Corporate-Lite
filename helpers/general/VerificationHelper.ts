@@ -88,8 +88,7 @@ export class VerificationHelper
                 }
                 else
                 {
-                    await this.articleNodePage.verifyEditedArticle({
-                    });
+                    await this.articleNodePage.verifyEditedArticle();
                 }
                 break;
             }
@@ -98,11 +97,6 @@ export class VerificationHelper
                 await this.articleNodePage.verifyArticleCKEditorFullFunctionality();
                 break;
             }
-            // case this.testSetUpData.validContentTypeList.articleCKEditorImportWord: {
-            //     // ckeditor import word functionality verification
-            //     await this.articleNodePage.verifyArticleCKEditorImportWord();
-            //     break;
-            // }
             case this.testSetUpData.validContentTypeList.consultation: {
                 if (edited === false)
                 {

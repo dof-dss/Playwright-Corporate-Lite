@@ -343,6 +343,10 @@ export const TestData = {
     accessToInformationEdited: 'This is edited departmental access information',
     contactInformation: 'This is new departmental contact information',
     contactInformationEdited: 'This is edited departmental contact information',
+    addressSearch: 'Stormont',
+    addressResult: 'Stormont, Belfast BT4 3SR, UK',
+    addressSearchEdited: 'London',
+    addressResultEdited: 'London, UK',
     socialURL: 'https://www.nidirect.gov.uk',
     socialURLEdited: 'https://www.nisra.gov.uk',
   },
@@ -364,6 +368,17 @@ export const TestData = {
     service2Edited: '- None -',
     body: 'This is a new article body content',
     bodyEdited: 'This is a edited article body content',
+
+        //Topic ETINI
+    SitetopicETI: 'Inspection',
+    Sitetopic2ETI: 'Making our evaluations',
+
+    OrganisationalPhaseETI: 'European Social Fund',
+    OrganisationalPhase2ETI: 'Youth',
+
+    //Topic HSE
+    sitetopicHSE: 'Asthma',
+    sitetopic2HSE: 'Chemicals',
   },
 
   Books: {
