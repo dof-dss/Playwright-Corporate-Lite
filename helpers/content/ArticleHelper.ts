@@ -96,17 +96,46 @@ export class ArticleHelper
             await this.articleCreatePage.mandatoryFieldCheck();
         }
 
-        // complete article form using isolated test data 
-        await this.articleCreatePage.fillArticleForm({
-            articleTitle: this.testData.Article.title,
-            revisionLogMessage: this.testData.Article.revisionlog,
-            articleSummary: this.testData.Article.summary,
-            areaOfExpertise: this.testData.Article.areaOfExpertise,
-            areaOfExpertise2: this.testData.Article.areaOfExpertise2,
-            service: this.testData.Article.service,
-            service2: this.testData.Article.service2,
-            articleBodyField: this.testData.Article.body
-        });
+        if (this.testSetUpData.urlForTest.url === this.testSetUpData.validTestURLList.afbi_url)
+        {
+            // complete article form using isolated test data 
+            await this.articleCreatePage.fillArticleForm({
+                articleTitle: this.testData.Article.title,
+                revisionLogMessage: this.testData.Article.revisionlog,
+                articleSummary: this.testData.Article.summary,
+                areaOfExpertise: this.testData.Article.areaOfExpertise,
+                areaOfExpertise2: this.testData.Article.areaOfExpertise2,
+                service: this.testData.Article.service,
+                service2: this.testData.Article.service2,
+                articleBodyField: this.testData.Article.body
+            });
+        }
+        else if (this.testSetUpData.urlForTest.url === this.testSetUpData.validTestURLList.etini_url)
+        {
+            // complete article form using isolated test data for etini_url
+            await this.articleCreatePage.fillArticleFormNSMC({
+                articleTitle: this.testData.Article.title,
+                revisionLogMessage: this.testData.Article.revisionlog,
+                siteTopics: this.testData.Article.SitetopicETI,
+                siteTopics2: this.testData.Article.Sitetopic2ETI,
+                organisationalPhase: this.testData.Article.OrganisationalPhaseETI,
+                organisationalPhase2: this.testData.Article.OrganisationalPhase2ETI,
+                articleSummary: this.testData.Article.summary,
+                articleBodyField: this.testData.Article.body
+            });
+        }
+          else if (this.testSetUpData.urlForTest.url === this.testSetUpData.validTestURLList.hse_url)
+        {
+            // complete article form using isolated test data for hse_url
+            await this.articleCreatePage.fillArticleFormHSE({
+                articleTitle: this.testData.Article.title,
+                revisionLogMessage: this.testData.Article.revisionlog,
+                siteTopics: this.testData.Article.sitetopicHSE,
+                siteTopics2: this.testData.Article.sitetopic2HSE,
+                articleSummary: this.testData.Article.summary,
+                articleBodyField: this.testData.Article.body
+            });
+        }
 
         //Selecting the save as type
         await this.createPage.chooseSaveAsType();
@@ -179,7 +208,7 @@ export class ArticleHelper
         {
             await this.createPage.clickPreviewButton();
             await this.previewPage.performURLCheck();
-            await this.articleNodePage.verifyEditedArticle({});
+            await this.articleNodePage.verifyEditedArticle();
             await this.previewPage.clickBackToContentEdittingButton();
             await this.articleEditPage.returnFromPreviewArticlePageURLCheck();
         }
@@ -187,7 +216,7 @@ export class ArticleHelper
         // Save and verify
         await this.createPage.clickSaveButton();
         await this.articleNodePage.articleNodeURLCheck();
-        await this.articleNodePage.verifyEditedArticle({});
+        await this.articleNodePage.verifyEditedArticle();
     }
 
     async deleteArticle(options: DeleteOptions)

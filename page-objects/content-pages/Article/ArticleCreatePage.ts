@@ -21,6 +21,28 @@ export interface ArticleSaveData
   existingAudioName?: string;
 }
 
+export interface ArticleSaveDataNSMC
+{
+  articleTitle: string;
+  revisionLogMessage: string;
+  siteTopics: string;
+  siteTopics2: string;
+  organisationalPhase: string;
+  organisationalPhase2: string;
+  articleSummary: string;
+  articleBodyField: string;
+}
+
+export interface ArticleSaveDataHSE
+{
+  articleTitle: string;
+  revisionLogMessage: string;
+  siteTopics: string;
+  siteTopics2: string;
+  articleSummary: string;
+  articleBodyField: string;
+}
+
 export interface BooksHelper
 {
   Book?: boolean;
@@ -154,8 +176,45 @@ export class ArticleCreatePage
     await this.page.locator('#edit-field-site-services-shs-1-0').selectOption({ label: service2 });
   }
 
-  // ------------------------ actions related to create article  ------------------------
 
+
+  // ETINI specific actions related to create article
+  // select Site topics
+  async selectSiteTopics(siteTopics: string)
+  {
+    await this.testSteps.LogInfo(`Selecting "${siteTopics}" from the Site Topics dropdown`);
+    await this.page.locator('#edit-field-site-global-topics-shs-0-0').selectOption({ label: siteTopics });
+  }
+
+  async selectSiteTopics2(siteTopics2: string)
+  {
+    await this.testSteps.LogInfo(`Selecting "${siteTopics2}" from the Site Topics dropdown`);
+    await this.page.locator('#edit-field-site-global-topics-shs-0-1').selectOption({ label: siteTopics2 });
+  }
+
+  // select Organisational Phase
+  async selectOrganisationalPhase(organisationalPhase: string)
+  {
+    await this.testSteps.LogInfo(`Selecting "${organisationalPhase}" from the Organisational Phase dropdown`);
+    await this.page.locator('#edit-field-site-topics-shs-0-0').selectOption({ label: organisationalPhase });
+  }
+
+  async clickAddAnotherOrganisationalPhase()
+  {
+    await this.testSteps.LogInfo('Clicking Add another item for Organisational Phase');
+    await this.page.locator('.js-form-item-field-site-topics')
+      .getByText('Add another item', { exact: true }).click();
+  }
+
+  async selectOrganisationalPhase2(organisationalPhase2: string)
+  {
+    await this.testSteps.LogInfo(`Selecting "${organisationalPhase2}" from the Organisational Phase dropdown`);
+    await this.page.locator('#edit-field-site-topics-shs-1-0').selectOption({ label: organisationalPhase2 });
+  }
+
+
+
+  // ------------------------ actions related to create article NISRA ------------------------
   // Mandatory Field Check article
   async mandatoryFieldCheck()
   {
@@ -169,6 +228,7 @@ export class ArticleCreatePage
     await this.testSteps.LogInfo('Verifying Body field error message appears');
     await expect(this.bodyFieldIsRequired).toBeVisible();
   }
+
 
   // fill in article form elements - title summary topics etc
   async fillArticleForm(data: ArticleSaveData, ckEditorStrategy: 'standard' | 'functionality' | 'importFromWord' = 'standard')
@@ -192,6 +252,37 @@ export class ArticleCreatePage
       default:
         await this.ckeditor.enterCKEditorBody(data.articleBodyField);
     }
+  }
+
+
+  async fillArticleFormNSMC(data: ArticleSaveDataNSMC)
+  {
+    await this.createArticlePageURLCheck();
+    await this.enterArticleTitle(data.articleTitle);
+    await this.createPages.enterRevisionLogMessage(data.revisionLogMessage);
+    await this.selectSiteTopics(data.siteTopics);
+    await this.selectSiteTopics2(data.siteTopics2);
+    await this.page.waitForTimeout(1000);
+    await this.selectOrganisationalPhase(data.organisationalPhase);
+    await this.clickAddAnotherOrganisationalPhase();
+    await this.selectOrganisationalPhase2(data.organisationalPhase2);
+    await this.page.waitForTimeout(1000);
+    await this.enterArticleSummary(data.articleSummary);
+    await this.ckeditor.enterCKEditorBody(data.articleBodyField);
+  }
+
+
+  async fillArticleFormHSE(data: ArticleSaveDataHSE)
+  {
+    await this.createArticlePageURLCheck();
+    await this.enterArticleTitle(data.articleTitle);
+    await this.createPages.enterRevisionLogMessage(data.revisionLogMessage);
+    await this.ckeditor.enterCKEditorBody(data.articleBodyField);
+    await this.enterArticleSummary(data.articleSummary);
+    await this.selectOrganisationalPhase(data.siteTopics);
+    await this.clickAddAnotherOrganisationalPhase();
+    await this.selectOrganisationalPhase2(data.siteTopics2);
+
   }
 
   // fill in article form elements with CKEditor functionality
