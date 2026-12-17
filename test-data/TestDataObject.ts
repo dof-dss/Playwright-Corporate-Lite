@@ -704,7 +704,12 @@ export const TestData = {
       'Research Support',
       'Administrative Data Research Northern Ireland (ADR NI) themed datasets',
       'Business Data for Research (BDR)'
-    ]
+    ],
+
+    //NSMC
+    AreaOfCooperation: 'Agriculture',
+    Sectors: 'Tourism',
+    Type: 'Other'
 
   },
 

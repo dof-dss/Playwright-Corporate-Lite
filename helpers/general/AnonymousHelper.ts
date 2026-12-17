@@ -170,7 +170,7 @@ export class AnonymousHelper
         }
 
 
-                if (this.testSetUpData.contentTypeforTest.contentType === this.testSetUpData.validContentTypeList.article
+        if (this.testSetUpData.contentTypeforTest.contentType === this.testSetUpData.validContentTypeList.article
             && this.testSetUpData.urlForTest.url === this.testSetUpData.validTestURLList.etini_url
         )
         {
@@ -199,9 +199,16 @@ export class AnonymousHelper
             await this.VerifyNewsAsAnon({ edited });
         }
 
-        if (this.testSetUpData.contentTypeforTest.contentType === this.testSetUpData.validContentTypeList.publication)
+        if (this.testSetUpData.contentTypeforTest.contentType === this.testSetUpData.validContentTypeList.publication
+            && this.testSetUpData.urlForTest.url === this.testSetUpData.validTestURLList.nisra_url)
         {
             await this.VerifyPublicationAsAnon({ edited });
+        }
+
+        if (this.testSetUpData.contentTypeforTest.contentType === this.testSetUpData.validContentTypeList.publication
+            && this.testSetUpData.urlForTest.url === this.testSetUpData.validTestURLList.nmsc_url)
+        {
+            await this.VerifyPublicationAsAnonNSMC();
         }
 
         if (this.testSetUpData.contentTypeforTest.contentType === this.testSetUpData.validContentTypeList.secureMarket)
@@ -557,7 +564,7 @@ export class AnonymousHelper
         }).click();
         await expect(this.page.getByRole('heading', { name: this.testData.Article.SitetopicETI, level: 1, exact: true })).toBeVisible();
 
-         await this.page.locator('a.card').filter({
+        await this.page.locator('a.card').filter({
             has: this.page.getByRole('heading', { name: this.testData.Article.Sitetopic2ETI, level: 2, exact: true })
         }).click();
         await expect(this.page.getByRole('heading', { name: this.testData.Article.Sitetopic2ETI, level: 1, exact: true })).toBeVisible();
@@ -994,6 +1001,30 @@ export class AnonymousHelper
                 await openLinkContaining(researchTopic);
             }
             await verifyPublicationTopicListing();
+        }
+    }
+
+    // Unique Publication verification for anonymous users
+    async VerifyPublicationAsAnonNSMC()
+    {
+        await this.page.getByRole('link', { name: 'Areas of Co-Operation', exact: true }).click();
+        await expect(this.page.getByRole('heading', { name: 'Areas of Co-Operation', level: 1, exact: true })).toBeVisible();
+
+        await this.page.locator('a.card').filter({
+            has: this.page.getByRole('heading', { name: this.testData.Publication.AreaOfCooperation, level: 3, exact: true })
+        }).click();
+        await expect(this.page.getByRole('heading', { name: this.testData.Publication.AreaOfCooperation, level: 1, exact: true })).toBeVisible();
+
+        if (this.testSetUpData.moderationStateForTest.moderationState === this.testSetUpData.validModerationStates.published)
+        {
+            await this.page.locator('a.card').filter({
+                has: this.page.getByRole('heading', { name: this.testData.Publication.title, level: 3, exact: true })
+            }).click();
+            await expect(this.page.getByRole('heading', { name: this.testData.Publication.title, level: 1, exact: true })).toBeVisible();
+        }
+        else
+        {
+            await expect(this.page.getByRole('heading', { name: this.testData.Publication.title, level: 1, exact: true })).toBeHidden();
         }
     }
 

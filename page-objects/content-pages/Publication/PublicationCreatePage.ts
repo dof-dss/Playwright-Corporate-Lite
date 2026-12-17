@@ -24,6 +24,18 @@ export interface PublicationSaveData
   existingDocumentName?: string;
 }
 
+export interface PublicationSaveDataNSMC
+{
+  publicationTitle: string;
+  revisionLogMessage: string;
+  areaOfCoOperation: string;
+  sector: string;
+  type: string;
+  publicationSummary: string;
+  publicationBodyField: string;
+  existingDocumentName?: string;
+}
+
 
 export class PublicationCreatePage
 {
@@ -204,6 +216,27 @@ export class PublicationCreatePage
     await this.publicationLinkTextField.fill(publicationLinkText);
   }
 
+  // NSMC specific actions
+  // select Site topics
+  async selectSiteAreaOfCoOperation(areaOfCooperation: string)
+  {
+    await this.testSteps.LogInfo(`Selecting "${areaOfCooperation}" from the Site Topics dropdown`);
+    await this.page.locator('#edit-field-site-topics-shs-0-0').selectOption({ label: areaOfCooperation });
+  }
+
+  async selectSectors(sectors: string)
+  {
+    await this.testSteps.LogInfo(`Selecting "${sectors}" from the Site Topics dropdown`);
+    await this.page.locator('#edit-field-sectors-shs-0-0').selectOption({ label: sectors });
+  }
+
+  async selectType(type: string)
+  {
+    await this.testSteps.LogInfo(`Selecting "${type}" from the Site Topics dropdown`);
+    await this.page.locator('#edit-field-publication-type').selectOption({ label: type });
+  }
+
+
   // ------------------------ actions related to create publication  ------------------------
 
   // Mandatory Field Check publication
@@ -261,6 +294,23 @@ export class PublicationCreatePage
     }
 
   }
+
+  async fillPublicationFormNSMC(data: PublicationSaveDataNSMC)
+  {
+    await this.createPublicationPageURLCheck();
+    await this.enterPublicationTitle(data.publicationTitle);
+    await this.createPages.enterRevisionLogMessage(data.revisionLogMessage);
+    await this.selectSiteAreaOfCoOperation(data.areaOfCoOperation);
+    await this.selectSectors(data.sector);
+    await this.selectType(data.type);
+    await this.enterPublicationSummary(data.publicationSummary);
+    await this.ckeditor.enterCKEditorBody(data.publicationBodyField);
+    await this.uploadMediaHelper.uploadAttachmentWorkflow({
+      original: true,
+      edited: false
+    });
+  }
+
 
   // fill in publication form elements with external link using external link strategy
   async fillExternalLinkPublicationForm(data: PublicationSaveData)
