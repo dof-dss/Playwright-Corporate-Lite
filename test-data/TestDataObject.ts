@@ -1,5 +1,6 @@
 import { GalleryImageValues } from "@poms/base-pages/UploadMedia";
 import { LINK_TYPES } from '@poms/content-pages/Link/LinkCreatePage';
+import type { ResearcherProfileSaveData } from '@poms/content-pages/ResearcherProfile/ResearcherProfileCreatePage';
 
 export const TestSetUpData = {
   // QA Accounts Managment
@@ -30,18 +31,31 @@ export const TestSetUpData = {
   validUserList: {
     author_username: process.env.AUTHOR_USERNAME!,
     author_password: process.env.AUTHOR_PASSWORD!,
+
     supervisor_username: process.env.SUPERVISOR_USERNAME!,
     supervisor_password: process.env.SUPERVISOR_PASSWORD!,
+
     editor_username: process.env.EDITOR_USERNAME!,
     editor_password: process.env.EDITOR_PASSWORD!,
+
     homepage_supervisor_username: process.env.HOMEPAGE_SUPERVISOR_USERNAME!,
     homepage_supervisor_password: process.env.HOMEPAGE_SUPERVISOR_PASSWORD!,
+
+    secure_stats_author_username: process.env.SECURE_STATS_AUTHOR_USERNAME!,
+    secure_stats_author_password: process.env.SECURE_STATS_AUTHOR_PASSWORD!,
+
     secure_stats_supervisor_username: process.env.SECURE_STATS_SUPERVISOR_USERNAME!,
     secure_stats_supervisor_password: process.env.SECURE_STATS_SUPERVISOR_PASSWORD!,
+
+    secure_market_author_username: process.env.SECURE_MARKET_AUTHOR_USERNAME!,
+    secure_market_author_password: process.env.SECURE_MARKET_AUTHOR_PASSWORD!,
+
     secure_market_supervisor_username: process.env.SECURE_MARKET_SUPERVISOR_USERNAME!,
     secure_market_supervisor_password: process.env.SECURE_MARKET_SUPERVISOR_PASSWORD!,
+
     publication_series_super_username: process.env.PUBLICATION_SERIES_SUPER_USERNAME!,
     publication_series_super_password: process.env.PUBLICATION_SERIES_SUPER_PASSWORD!,
+
     admin_username: process.env.ADMIN_USERNAME!,
     admin_password: process.env.ADMIN_PASSWORD!
   },
@@ -68,7 +82,10 @@ export const TestSetUpData = {
     publicationExternalLink: 'Publication External Link',
     researcherProfile: 'Researcher profile',
     secureStats: 'Secure statistics',
+    secureStatsExternalLink: 'Secure statistics External Link',
     secureMarket: 'Secure - market sensitive statistics',
+    secureMarketExternalLink: 'Secure Market External Link',
+
     webform: 'Webform'
   },
 
@@ -113,7 +130,7 @@ const formattedStartDate18MonthsEarlier = startDate18MonthsEarlier.toISOString()
 
 const startDateEdited = new Date();
 // adding 7 days to todays date
-startDateEdited.setDate(startDateEdited.getDate() + 2);
+startDateEdited.setDate(startDateEdited.getDate() + 32);
 // Format to YYYY-MM-DD
 const formattedStarDateEdited = startDateEdited.toISOString().split('T')[0];
 
@@ -128,7 +145,7 @@ const formattedEndDate18MonthsEarlier = endDate18MonthsEarlier.toISOString().spl
 
 const endDateEdited = new Date();
 // adding 7 days to todays date
-endDateEdited.setDate(endDateEdited.getDate() + 14);
+endDateEdited.setDate(endDateEdited.getDate() + 37);
 // Format to YYYY-MM-DD
 const formattedEndDateEdited = endDateEdited.toISOString().split('T')[0];
 
@@ -315,6 +332,25 @@ export const TestData = {
     LinkTextEdited: 'NI Direct External'
   },
 
+  DepartmentalInformation: {
+    title: 'Automated Test - New sample Departmental Information title' + ' - ' + getTimestamp(),
+    titleEdited: 'Automated Test - Edited sample Departmental Information title' + ' - ' + getTimestamp(),
+    revisionlog: 'This is an automated revision log message',
+    revisionlogEdited: 'This is an edited automated revision log message',
+    managementAndStructure: 'This is new departmental management and structure information',
+    managementAndStructureEdited: 'This is edited departmental management and structure information',
+    accessToInformation: 'This is new departmental access information',
+    accessToInformationEdited: 'This is edited departmental access information',
+    contactInformation: 'This is new departmental contact information',
+    contactInformationEdited: 'This is edited departmental contact information',
+    addressSearch: 'Stormont',
+    addressResult: 'Stormont, Belfast BT4 3SR, UK',
+    addressSearchEdited: 'London',
+    addressResultEdited: 'London, UK',
+    socialURL: 'https://www.nidirect.gov.uk',
+    socialURLEdited: 'https://www.nisra.gov.uk',
+  },
+
   Article: {
     title: 'Automated Test - New sample Article title' + ' - ' + getTimestamp(),
     titleEdited: 'Automated Test - Edited sample Article title' + ' - ' + getTimestamp(),
@@ -332,6 +368,17 @@ export const TestData = {
     service2Edited: '- None -',
     body: 'This is a new article body content',
     bodyEdited: 'This is a edited article body content',
+
+        //Topic ETINI
+    SitetopicETI: 'Inspection',
+    Sitetopic2ETI: 'Making our evaluations',
+
+    OrganisationalPhaseETI: 'European Social Fund',
+    OrganisationalPhase2ETI: 'Youth',
+
+    //Topic HSE
+    sitetopicHSE: 'Asthma',
+    sitetopic2HSE: 'Chemicals',
   },
 
   Books: {
@@ -524,6 +571,92 @@ export const TestData = {
     summaryEdited: 'This is a edited Profile summary',
   },
 
+  ResearcherProfile: {
+      researcherTitle: 'Mr',
+      researcherTitleEdited: 'Mrs',
+
+      firstName: 'Automated New',
+      firstNameEdited: 'Automated Edited',
+
+      surname: 'Surname Researcher New',
+      surnameEdited: 'Surname Researcher Edited',
+
+      pronouns: 'He/Him',
+      pronounsEdited: 'She/Her',
+
+      jobPosition: 'Lead scientist New',
+      jobPositionEdited: 'Lead scientist Edited',
+
+      jobTitle: 'Researcher New',
+      jobTitleEdited: 'Researcher Edited',
+
+      location: 'AFBI site',
+      locationEdited: 'Ship',
+
+      expertiseExperience: 'New expertise and experience',
+      expertiseExperienceEdited: 'Edited expertise and experience',
+
+      researchInterests: 'New research interests',
+      researchInterestsEdited: 'Edited research interests',
+
+      keywords: ['Science strategy 1'],
+      keywordsEdited: ['Science strategy 2'],
+
+      additionalKeywords: 'New keywords',
+      additionalKeywordsEdited: 'edited keywords',
+
+      phdSupervisionsCurrent: '1',
+      phdSupervisionsCurrentEdited: '3',
+
+      phdSupervisionsTotal: '2',
+      phdSupervisionsTotalEdited: '4',
+
+      affiliationsAndAwards: 'New affiliations and awards',
+      affiliationsAndAwardsEdited: 'Edited affiliations and awards',
+      
+      recentProjects: [
+        { url: 'https://example.com/projects/1', linkText: 'Project 1' },
+        { url: 'https://example.com/projects/2', linkText: 'Project 2' },
+        { url: 'https://example.com/projects/3', linkText: 'Project 3' },
+        { url: 'https://example.com/projects/4', linkText: 'Project 4' },
+        { url: 'https://example.com/projects/5', linkText: 'Project 5' }
+      ] satisfies ResearcherProfileSaveData['recentProjects'],
+
+      recentProjectsEdited: [
+        { url: 'https://example.com/edited-projects/1', linkText: 'Edited project 1' },
+        { url: 'https://example.com/edited-projects/2', linkText: 'Edited project 2' },
+        { url: 'https://example.com/edited-projects/3', linkText: 'Edited project 3' },
+        { url: 'https://example.com/edited-projects/4', linkText: 'Edited project 4' },
+        { url: 'https://example.com/edited-projects/5', linkText: 'Edited project 5' }
+      ] satisfies ResearcherProfileSaveData['recentProjects'],
+
+      phone: '+441111111111',
+      phoneEdited: '+442222222222',
+
+      mobile: '+447111111111',
+      mobileEdited: '+447222222222',
+
+      email: 'researcher-new@example.com',
+      emailEdited: 'researcher-edited@example.com',
+
+      linkedIn: 'https://www.linkedin.com/example',
+      linkedInEdited: 'https://www.linkedin.com/example-edited',
+      facebook: 'https://www.facebook.com/example',
+      facebookEdited: 'https://www.facebook.com/example-edited',
+      instagram: 'https://www.instagram.com/example',
+      instagramEdited: 'https://www.instagram.com/example-edited',
+      x: 'https://x.com/example',
+      xEdited: 'https://x.com/example-edited',
+      orcid: '1234567812345678',
+      orcidEdited: '8765432187654321',
+      researchGate: 'https://www.researchgate.net/profile/example',
+      researchGateEdited: 'https://www.researchgate.net/profile/example-edited',
+      googleScholar: 'https://scholar.google.com/example',
+      googleScholarEdited: 'https://scholar.google.com/example-edited',
+      revisionLogMessage: 'This is an automated revision log message',
+      revisionLogMessageEdited: 'This is an edited automated revision log message'
+  },
+
   Publication: {
     title: 'Automated Test - New sample Publication title' + ' - ' + getTimestamp(),
     titleEdited: 'Automated Test - Edited sample Publication title' + ' - ' + getTimestamp(),
@@ -571,8 +704,55 @@ export const TestData = {
       'Research Support',
       'Administrative Data Research Northern Ireland (ADR NI) themed datasets',
       'Business Data for Research (BDR)'
-    ]
+    ],
 
+    //NSMC
+    AreaOfCooperation: 'Agriculture',
+    Sectors: 'Tourism',
+    Type: 'Other'
+
+  },
+
+  SecureMarket: {
+    title: 'Automated Test - New sample Secure Market title' + ' - ' + getTimestamp(),
+    titleEdited: 'Automated Test - Edited sample Secure Market title' + ' - ' + getTimestamp(),
+    revisionlog: 'This is an automated revision log message',
+    revisionlogEdited: 'This is an edited automated revision log message',
+    publishedDate: formattedStartDate,
+    publishedDateEdited: formattedStarDateEdited,
+    publicationTypes: ['Circulars'],
+    publicationTypesEdited: ['Consultation reports'],
+    publicationSeries: 'Annual Business Inquiry',
+    publicationSeriesEdited: 'Northern Ireland economic trade statistics',
+    summary: 'This is new Secure Market summary',
+    summaryEdited: 'This is edited Secure Market summary',
+    body: 'This is new Secure Market body',
+    bodyEdited: 'This is edited Secure Market body',
+    externalPublication: 'https://www.nidirect.gov.uk',
+    externalPublicationEdited: 'https://www.bbc.co.uk',
+    linkText: 'NI Direct',
+    linkTextEdited: 'BBC News',
+  },
+
+  SecureStatistics: {
+    title: 'Automated Test - New sample Secure Statistics title' + ' - ' + getTimestamp(),
+    titleEdited: 'Automated Test - Edited sample Secure Statistics title' + ' - ' + getTimestamp(),
+    revisionlog: 'This is an automated revision log message',
+    revisionlogEdited: 'This is an edited automated revision log message',
+    publishedDate: formattedStartDate,
+    publishedDateEdited: formattedStarDateEdited,
+    publicationTypes: ['Circulars'],
+    publicationTypesEdited: ['Consultation reports'],
+    publicationSeries: 'Annual Business Inquiry',
+    publicationSeriesEdited: 'Northern Ireland economic trade statistics',
+    summary: 'This is new Secure Statistics summary',
+    summaryEdited: 'This is edited Secure Statistics summary',
+    body: 'This is new Secure Statistics body',
+    bodyEdited: 'This is edited Secure Statistics body',
+    externalPublication: 'https://www.nidirect.gov.uk',
+    externalPublicationEdited: 'https://www.bbc.co.uk',
+    linkText: 'NI Direct',
+    linkTextEdited: 'BBC News',
   },
 
   MediaLibrary: {

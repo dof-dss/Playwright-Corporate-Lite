@@ -61,7 +61,8 @@ test.describe('Publication Author Tests', { tag: ['@regression', '@publication',
 
       // edit publication
       await publicationHelper.editPublication({
-        preview: true
+        preview: true,
+        dropoff: true
       });
 
       // searching as anon to ensure edited content is not viewable as draft
@@ -428,7 +429,8 @@ test.describe('Publication Supervisor Tests', { tag: ['@regression', '@publicati
 
     // edit publication
     await publicationHelper.editPublication({
-      preview: true
+      preview: true,
+      dropoff: true
     });
 
     // moderating edited content to published
@@ -709,4 +711,91 @@ test.describe('Publication Supervisor Tests', { tag: ['@regression', '@publicati
     await anonymousHelper.searchAsAnon({ edited: true });
   });
 
+});
+
+test.describe('Topic Supervisor Tests', { tag: ['@regression', '@Publication', '@supervisor'] }, () =>
+{
+  // Pass the fixture for Publication Authors into the beforeEach hook
+  test.beforeEach(async ({ loginHelper, testSetUpData, testData }, testInfo) =>
+  {
+    const testSteps = new TestSteps();
+    await testSteps.LogInfo('Test starting');
+    await testSteps.LogInfo(testInfo.title);
+
+    // setting the isolated data for THIS specific test run
+    testSetUpData.urlForTest.url = testSetUpData.validTestURLList.nmsc_url;
+    testSetUpData.userForTest.username = testSetUpData.validUserList.supervisor_username;
+    testSetUpData.userForTest.password = testSetUpData.validUserList.supervisor_password;
+    testSetUpData.contentTypeforTest.contentType = testSetUpData.validContentTypeList.publication;
+    testSetUpData.contentTitleforTest.contentTitle = testData.Publication.title;
+    testSetUpData.saveAsOptionForTest.saveAsOption = testSetUpData.validSaveAsOptionList.draft;
+
+    // automatically logins based on above test data for each test
+    await loginHelper.loginWithValidUser();
+  });
+
+  test('TOPIC - PUB-Super-TC01 - Topic HSENI - Create Article content as an "Supervisor", perform mandatory field check and preview content', { tag: '@Topic' }, async ({ publicationHelper, anonymousHelper, loginHelper, contentModerationHelper, navigateToCreatedContentHelper, testSetUpData, testData }) =>
+  {
+ // creating publication as a draft and performing mandatory field check
+    console.log(testSetUpData.contentTitleforTest.contentTitle + ' - creating content with this title');
+
+    await publicationHelper.createPublicationNSMC({
+      preview: true,
+      mandatoryFieldCheck: false,
+    });
+
+    // searching as anon to ensure content is not viewable as draft
+    await anonymousHelper.searchAsAnon({ edited: false });
+
+    // log back in and naviagte to content
+    await loginHelper.loginWithValidUser();
+    await navigateToCreatedContentHelper.navigateToCreatedContent({
+      active: true,
+      deleted: false
+    });
+
+    // moderating to needs review
+    await contentModerationHelper.supervisorModerateContent({
+      NeedsReview: true,
+      Published: false,
+      Archive: false
+    });
+
+    // searching as anon to ensure content is not viewable as needs review
+    await anonymousHelper.searchAsAnon({ edited: false });
+
+    // log back in and naviagte to content
+    await loginHelper.loginWithValidUser();
+    await navigateToCreatedContentHelper.navigateToCreatedContent({
+      active: true,
+      deleted: false
+    });
+
+    // moderating to published
+    await contentModerationHelper.supervisorModerateContent({
+      NeedsReview: false,
+      Published: true,
+      Archive: false
+    });
+
+    // searching as anon to ensure content is viewable as it is published
+    await anonymousHelper.searchAsAnon({ edited: false });
+
+    // log back in and naviagte to content
+    await loginHelper.loginWithValidUser();
+    await navigateToCreatedContentHelper.navigateToCreatedContent({
+      active: true,
+      deleted: false
+    });
+
+    // moderating to archived
+    await contentModerationHelper.supervisorModerateContent({
+      NeedsReview: false,
+      Published: false,
+      Archive: true
+    });
+
+    // searching as anon to ensure content is not viewable as it is archived
+    await anonymousHelper.searchAsAnon({ edited: false });
+  });
 });

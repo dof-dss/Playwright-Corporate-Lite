@@ -62,7 +62,8 @@ test.describe('Alert Author Tests', { tag: ['@regression', '@alert', '@author'] 
 
       // edit Alert
       await alertHelper.editAlert({
-        preview: true
+        preview: true,
+        dropoff: true
       });
 
       // searching as anon to ensure edited content is not viewable as draft
@@ -401,7 +402,8 @@ test.describe('Alert Supervisor Tests', { tag: ['@regression', '@alert', '@super
 
     // edit Alert
     await alertHelper.editAlert({
-      preview: true
+      preview: true,
+      dropoff: true
     });
 
     // moderating edited content to published

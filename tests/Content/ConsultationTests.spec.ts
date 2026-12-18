@@ -61,7 +61,8 @@ test.describe('Consultation Author Tests', { tag: ['@regression', '@consultation
 
       // edit consultation
       await consultationHelper.editConsultation({
-        preview: true
+        preview: true,
+        dropoff: true
       });
 
       // searching as anon to ensure edited content is not viewable as draft
@@ -410,7 +411,8 @@ test.describe('Consultation Supervisor Tests', { tag: ['@regression', '@consulta
 
     // edit consultation
     await consultationHelper.editConsultation({
-      preview: false
+      preview: false,
+      dropoff: true
     });
 
     // moderating edited content to published

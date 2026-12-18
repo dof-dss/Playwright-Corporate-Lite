@@ -3,14 +3,17 @@ import { TestSetUpData, TestData, galleryImageDetails } from '../../test-data/Te
 import { ApplicationNodePage } from '@poms/content-pages/Application/ApplicationNodePage';
 import { ArticleNodePage } from '@poms/content-pages/Article/ArticleNodePage';
 import { ConsultationNodePage } from '@poms/content-pages/Consultation/ConsultationNodePage';
+import { DepartmentalInformationNodePage } from '@poms/content-pages/DepartmentalInformation/DepartmentalInformationNodePage';
 import { GalleryNodePage } from '@poms/content-pages/Gallery/GalleryNodePage';
 import { NewsNodePage } from '@poms/content-pages/News/NewsNodePage';
 import { PublicationNodePage } from '@poms/content-pages/Publication/PublicationNodePage';
 import { ProfileNodePage } from '@poms/content-pages/Profile/ProfileNodePage';
+import { ResearcherProfileNodePage } from '@poms/content-pages/ResearcherProfile/ResearcherProfileNodePage';
 import { ContentNodePageRouter } from '@helpers/general/ContentNodePageRouter';
 import { ContactNodePage } from '@poms/content-pages/Contact/ContactNodePage';
 import { LinkNodePage } from '@poms/content-pages/Link/LinkNodePage';
 import { PageNodePage } from '@poms/content-pages/Page/PageNodePage';
+import { test } from '@fixtures/MyFixtures';
 
 export interface ContentEdited
 {
@@ -23,11 +26,13 @@ export class VerificationHelper
     private readonly applicationNodePage: ApplicationNodePage;
     private readonly articleNodePage: ArticleNodePage;
     private readonly consultationNodePage: ConsultationNodePage;
+    private readonly departmentalInformationNodePage: DepartmentalInformationNodePage;
     private readonly contactNodePage: ContactNodePage;
     private readonly galleryNodePage: GalleryNodePage;
     private readonly newsNodePage: NewsNodePage;
     private readonly publicationNodePage: PublicationNodePage;
     private readonly profileNodePage: ProfileNodePage;
+    private readonly researcherProfileNodePage: ResearcherProfileNodePage;
     private readonly linkNodePage: LinkNodePage;
     private readonly pageNodePage: PageNodePage;
     private readonly contentRouter: ContentNodePageRouter;
@@ -43,10 +48,12 @@ export class VerificationHelper
         this.applicationNodePage = new ApplicationNodePage(this.page, this.testSetUpData, this.testData);
         this.articleNodePage = new ArticleNodePage(this.page, this.testSetUpData, this.testData);
         this.consultationNodePage = new ConsultationNodePage(this.page, this.testSetUpData, this.testData);
+        this.departmentalInformationNodePage = new DepartmentalInformationNodePage(this.page, this.testSetUpData, this.testData);
         this.galleryNodePage = new GalleryNodePage(this.page, this.testSetUpData, this.testData, galleryImageDetails);
         this.newsNodePage = new NewsNodePage(this.page, this.testSetUpData, this.testData);
         this.publicationNodePage = new PublicationNodePage(this.page, this.testSetUpData, this.testData);
         this.profileNodePage = new ProfileNodePage(this.page, this.testSetUpData, this.testData);
+        this.researcherProfileNodePage = new ResearcherProfileNodePage(this.page, this.testSetUpData, testData);
         this.contactNodePage = new ContactNodePage(this.page, this.testSetUpData, this.testData);
         this.linkNodePage = new LinkNodePage(this.page, this.testSetUpData, this.testData);
         this.pageNodePage = new PageNodePage(this.page, this.testSetUpData, this.testData);
@@ -81,8 +88,7 @@ export class VerificationHelper
                 }
                 else
                 {
-                    await this.articleNodePage.verifyEditedArticle({
-                    });
+                    await this.articleNodePage.verifyEditedArticle();
                 }
                 break;
             }
@@ -91,11 +97,6 @@ export class VerificationHelper
                 await this.articleNodePage.verifyArticleCKEditorFullFunctionality();
                 break;
             }
-            // case this.testSetUpData.validContentTypeList.articleCKEditorImportWord: {
-            //     // ckeditor import word functionality verification
-            //     await this.articleNodePage.verifyArticleCKEditorImportWord();
-            //     break;
-            // }
             case this.testSetUpData.validContentTypeList.consultation: {
                 if (edited === false)
                 {
@@ -127,6 +128,17 @@ export class VerificationHelper
                 {
                     await this.contactNodePage.verifyEditedContact({
                     });
+                }
+                break;
+            }
+            case this.testSetUpData.validContentTypeList.deptinfo: {
+                if (edited)
+                {
+                    await this.departmentalInformationNodePage.verifyEditedDepartmentalInformation();
+                }
+                else
+                {
+                    await this.departmentalInformationNodePage.verifyDepartmentalInformation();
                 }
                 break;
             }
@@ -198,6 +210,17 @@ export class VerificationHelper
                 }
                 break;
             }
+            case this.testSetUpData.validContentTypeList.researcherProfile: {
+                if (edited)
+                {
+                    await this.researcherProfileNodePage.verifyEditedResearcherProfile();
+                }
+                else
+                {
+                    await this.researcherProfileNodePage.verifyResearcherProfile();
+                }
+                break;
+            }
             case this.testSetUpData.validContentTypeList.publication: {
                 // using publication node page to verify published content is accurate
                 await this.publicationNodePage.publicationNodeURLCheck();
@@ -218,13 +241,11 @@ export class VerificationHelper
                 await this.publicationNodePage.publicationNodeURLCheck();
                 if (edited === false)
                 {
-                    await this.publicationNodePage.verifyExternalLinkPublication({
-                    });
+                    await this.publicationNodePage.verifyExternalLinkPublication();
                 }
                 else
                 {
-                    await this.publicationNodePage.verifyEditedExternalLinkPublication({
-                    });
+                    await this.publicationNodePage.verifyEditedExternalLinkPublication();
                 }
                 break;
             }

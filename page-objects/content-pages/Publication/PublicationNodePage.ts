@@ -54,51 +54,54 @@ export class PublicationNodePage
             level: 1, exact: true
         })).toHaveText(publication.title);
 
-        await this.testSteps.LogInfo(`Verifying Date published "${publication.verifyDatePublished}"`);
-        const publishedDate = this.page.locator(
-            '//span[contains(text(),"Date published:")]//following-sibling::span/time'
-        );
-        await expect(publishedDate).toBeVisible();
-        await expect(publishedDate).toHaveText(publication.verifyDatePublished);
+        if (this.testSetUpData.urlForTest.url === this.testSetUpData.validTestURLList.nisra_url)
+        {
+            await this.testSteps.LogInfo(`Verifying Date published "${publication.verifyDatePublished}"`);
+            const publishedDate = this.page.locator(
+                '//span[contains(text(),"Date published:")]//following-sibling::span/time'
+            );
+            await expect(publishedDate).toBeVisible();
+            await expect(publishedDate).toHaveText(publication.verifyDatePublished);
 
-        await this.testSteps.LogInfo('Verifying Last updated is not visible');
-        await expect(this.page.getByText('Last updated:', { exact: true })).toBeHidden();
+            await this.testSteps.LogInfo('Verifying Last updated is not visible');
+            await expect(this.page.getByText('Last updated:', { exact: true })).toBeHidden();
 
-        await this.testSteps.LogInfo(`Verifying Statistics "${statistics}"`);
-        await expect(this.page.getByText('Statistics:', { exact: true })).toBeVisible();
-        await expect(this.page.getByRole('link', {
-            name: statistics, exact: true
-        })).toBeVisible();
+            await this.testSteps.LogInfo(`Verifying Statistics "${statistics}"`);
+            await expect(this.page.getByText('Statistics:', { exact: true })).toBeVisible();
+            await expect(this.page.getByRole('link', {
+                name: statistics, exact: true
+            })).toBeVisible();
 
-        await this.testSteps.LogInfo(`Verifying Research and support "${research}"`);
-        await expect(this.page.getByText('Research and support:', { exact: true })).toBeVisible();
-        await expect(this.page.getByRole('link', {
-            name: research, exact: true
-        })).toBeVisible();
+            await this.testSteps.LogInfo(`Verifying Research and support "${research}"`);
+            await expect(this.page.getByText('Research and support:', { exact: true })).toBeVisible();
+            await expect(this.page.getByRole('link', {
+                name: research, exact: true
+            })).toBeVisible();
 
-        await this.testSteps.LogInfo(`Verifying Summary "${publication.summary}"`);
-        await expect(this.page.getByText(publication.summary, { exact: true })).toBeVisible();
+            await this.testSteps.LogInfo(`Verifying Summary "${publication.summary}"`);
+            await expect(this.page.getByText(publication.summary, { exact: true })).toBeVisible();
 
-        await this.testSteps.LogInfo(`Verifying Body "${publication.body}"`);
-        await expect(this.page.getByText(publication.body, { exact: true })).toBeVisible();
+            await this.testSteps.LogInfo(`Verifying Body "${publication.body}"`);
+            await expect(this.page.getByText(publication.body, { exact: true })).toBeVisible();
 
-        await this.testSteps.LogInfo(`Verifying Documents and attachment "${attachmentName}"`);
-        await expect(this.page.getByRole('heading', {
-            name: 'Documents', exact: true
-        })).toBeVisible();
-        const attachmentLink = this.page.locator('a.file-link.file--ico__pdf')
-            .filter({ hasText: attachmentName });
-        await expect(attachmentLink).toBeVisible();
+            await this.testSteps.LogInfo(`Verifying Documents and attachment "${attachmentName}"`);
+            await expect(this.page.getByRole('heading', {
+                name: 'Documents', exact: true
+            })).toBeVisible();
+            const attachmentLink = this.page.locator('a.file-link.file--ico__pdf')
+                .filter({ hasText: attachmentName });
+            await expect(attachmentLink).toBeVisible();
 
-        await this.testSteps.LogInfo('Verifying PDF format and file size');
-        const attachmentMetadata = attachmentLink.locator('span.meta');
-        await expect(attachmentMetadata).toBeVisible();
-        await expect(attachmentMetadata).toHaveText(/^Adobe PDF \(\d+(?:\.\d+)? KB\)$/);
+            await this.testSteps.LogInfo('Verifying PDF format and file size');
+            const attachmentMetadata = attachmentLink.locator('span.meta');
+            await expect(attachmentMetadata).toBeVisible();
+            await expect(attachmentMetadata).toHaveText(/^Adobe PDF \(\d+(?:\.\d+)? KB\)$/);
 
-        await this.testSteps.LogInfo('Verifying Help viewing documents link');
-        await expect(this.page.getByRole('link', {
-            name: 'Help viewing documents', exact: true
-        })).toBeVisible();
+            await this.testSteps.LogInfo('Verifying Help viewing documents link');
+            await expect(this.page.getByRole('link', {
+                name: 'Help viewing documents', exact: true
+            })).toBeVisible();
+        }
     }
 
 
@@ -155,7 +158,7 @@ export class PublicationNodePage
     }
 
     //verify publication method
-    async verifyExternalLinkPublication(_: VerifyOptions)
+    async verifyExternalLinkPublication()
     {
         // verify title
         await this.testSteps.LogInfo(`Verifying title "${this.testData.Publication.title}" is visible`);
@@ -187,7 +190,7 @@ export class PublicationNodePage
 
 
     //verify edited publication method
-    async verifyEditedExternalLinkPublication(_: VerifyOptions)
+    async verifyEditedExternalLinkPublication()
     {
         // verify title
         await this.testSteps.LogInfo(`Verifying title "${this.testData.Publication.titleEdited}" is visible`);

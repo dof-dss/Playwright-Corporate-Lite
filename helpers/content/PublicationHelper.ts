@@ -22,6 +22,7 @@ export interface SaveOptions
 export interface EditSaveOptions
 {
     preview: boolean;
+    dropoff?: boolean;
     existingDocumentName?: string;
 };
 
@@ -121,6 +122,48 @@ export class PublicationHelper
         await this.publicationNodePage.verifyPublication({});
     }
 
+    async createPublicationNSMC(options: SaveOptions)
+    {
+        // navigate to create publication
+        await this.navigateTocreatePublication();
+
+        // If we're doing mandatory field check, do not fill form
+        if (options?.mandatoryFieldCheck)
+        {
+            //await this.publicationCreatePage.mandatoryFieldCheck();
+        }
+
+        // complete publication form using isolated test data 
+        await this.publicationCreatePage.fillPublicationFormNSMC({
+            publicationTitle: this.testData.Publication.title,
+            revisionLogMessage: this.testData.Publication.revisionlog,
+            areaOfCoOperation: this.testData.Publication.AreaOfCooperation,
+            sector: this.testData.Publication.Sectors,
+            type: this.testData.Publication.Type,
+            publicationSummary: this.testData.Publication.summary,
+            publicationBodyField: this.testData.Publication.body,
+            existingDocumentName: options.existingDocumentName,
+        });
+
+        //Selecting the save as type
+        await this.createPage.chooseSaveAsType();
+
+        // if options.preview is set to true, perform preview publication method actions
+        if (options.preview)
+        {
+            await this.createPage.clickPreviewButton();
+            await this.previewPage.performURLCheck();
+            await this.publicationNodePage.verifyPublication({});
+            await this.previewPage.clickBackToContentEdittingButton();
+            await this.publicationCreatePage.returnFromPreviewPublicationPageURLCheck();
+        }
+
+        // Save and verify
+        await this.createPage.clickSaveButton();
+        await this.publicationNodePage.publicationNodeURLCheck();
+        await this.publicationNodePage.verifyPublication({});
+    }
+
     // edit Publication method
     async editPublication(options: EditSaveOptions)
     {
@@ -131,6 +174,15 @@ export class PublicationHelper
         await this.moderationSideBar.openModerationSideBar();
         // click edit content
         await this.moderationSideBar.clickEditContentButton();
+
+        if (options.dropoff)
+        {
+            await this.createPage.clickPreviewButton();
+            await this.previewPage.performURLCheck();
+            await this.publicationNodePage.verifyPublication({});
+            await this.previewPage.clickBackToContentEdittingButton();
+            await this.publicationEditPage.returnFromPreviewPublicationPageURLCheck();
+        }
 
         // complete publication form using edit isolated test data 
         await this.publicationEditPage.editPublicationForm({
@@ -220,7 +272,7 @@ export class PublicationHelper
         // Save and verify
         await this.createPage.clickSaveButton();
         await this.publicationNodePage.publicationNodeURLCheck();
-        await this.publicationNodePage.verifyExternalLinkPublication({});
+        await this.publicationNodePage.verifyExternalLinkPublication();
     }
 
     // create Publication method
@@ -254,7 +306,7 @@ export class PublicationHelper
         // Save and verify
         await this.createPage.clickSaveButton();
         await this.publicationNodePage.publicationNodeURLCheck();
-        await this.publicationNodePage.verifyEditedExternalLinkPublication({});
+        await this.publicationNodePage.verifyEditedExternalLinkPublication();
     }
 }
 

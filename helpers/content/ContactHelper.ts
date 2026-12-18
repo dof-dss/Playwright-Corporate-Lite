@@ -22,6 +22,7 @@ export interface SaveOptions
 export interface EditSaveOptions
 {
     preview: boolean;
+    dropoff?: boolean;
 };
 
 export interface DeleteOptions
@@ -147,6 +148,15 @@ export class ContactHelper
         await this.moderationSideBar.openModerationSideBar();
         // click edit content
         await this.moderationSideBar.clickEditContentButton();
+
+        if (options.dropoff)
+        {
+            await this.createPage.clickPreviewButton();
+            await this.previewPage.performURLCheck();
+            await this.contactNodePage.verifyContact({});
+            await this.previewPage.clickBackToContentEdittingButton();
+            await this.contactEditPage.returnFromPreviewContactPageURLCheck();
+        }
 
         // complete contact form using edit isolated test data 
         await this.contactEditPage.editContactForm({

@@ -21,6 +21,7 @@ export interface SaveOptions
 export interface EditSaveOptions
 {
     preview: boolean;
+    dropoff?: boolean;
 };
 
 export interface DeleteOptions
@@ -132,6 +133,15 @@ export class LinkHelper
         await this.moderationSideBar.openModerationSideBar();
         // click edit content
         await this.moderationSideBar.clickEditContentButton();
+
+        if (options.dropoff)
+        {
+            await this.createPage.clickPreviewButton();
+            await this.previewPage.performURLCheck();
+            await this.linkNodePage.verifyLink({ preview: true });
+            await this.previewPage.clickBackToContentEdittingButton();
+            await this.linkEditPage.returnFromPreviewLinkPageURLCheck();
+        }
 
         const alternativeLinkType = LINK_TYPES.find(linkType => linkType !== this.testData.Link.linkType);
         if (!alternativeLinkType)

@@ -21,6 +21,7 @@ export interface SaveOptions
 export interface EditSaveOptions
 {
     preview: boolean;
+    dropoff?: boolean;
 };
 
 export interface DeleteOptions
@@ -126,6 +127,15 @@ export class AlertHelper
         await this.moderationSideBar.openModerationSideBar();
         // click edit content
         await this.moderationSideBar.clickEditContentButton();
+
+        if (options.dropoff)
+        {
+            await this.createPage.clickPreviewButton();
+            await this.previewPage.performURLCheck();
+            await this.alertNodePage.verifyAlert();
+            await this.previewPage.clickBackToContentEdittingButton();
+            await this.alertEditPage.returnFromPreviewAlertPageURLCheck();
+        }
 
         // complete alert form using edit isolated test data with image replacement
         await this.alertEditPage.editAlertForm({

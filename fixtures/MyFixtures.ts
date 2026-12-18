@@ -7,8 +7,11 @@ import { PageHelper } from '@helpers/content/PageHelper';
 import { ArticleHelper } from '@helpers/content/ArticleHelper';
 import { ConsultationHelper } from '@helpers/content/ConsultationHelper';
 import { ContactHelper } from '@helpers/content/ContactHelper';
+import { DepartmentalInformationHelper } from '@helpers/content/DepartmentalInformationHelper';
 import { NewsHelper } from '@helpers/content/NewsHelper';
 import { PublicationHelper } from '@helpers/content/PublicationHelper';
+import { SecureMarketHelper } from '@helpers/content/SecureMarketHelper';
+import { SecureStatisticsHelper } from '@helpers/content/SecureStatisticsHelper';
 import { GalleryHelper } from '@helpers/content/GalleryHelper';
 import { ContentModerationHelper } from '@helpers/general/ContentModerationHelper';
 import { AnonymousHelper } from '@helpers/general/AnonymousHelper';
@@ -18,6 +21,7 @@ import { WorkBenchHelper } from '@helpers/general/WorkBenchHelper';
 import { BasePage } from '@poms/base-pages/BasePage';
 import { LinkHelper } from '@helpers/content/LinkHelper';
 import { ProfileHelper } from '@helpers/content/ProfileHelper';
+import { ResearcherProfileHelper } from '@helpers/content/ResearcherProfileHelper';
 import { HomePage } from '@poms/anon-pages/HomePage';
 import { MediaHelper } from '@helpers/general/MediaHelper';
 import { FeatureHelper } from '@helpers/content/FeatureHelper';
@@ -36,8 +40,11 @@ type MyFixtures = {
     consultationHelper: ConsultationHelper;
     newsHelper: NewsHelper;
     publicationHelper: PublicationHelper;
+    secureMarketHelper: SecureMarketHelper;
+    secureStatisticsHelper: SecureStatisticsHelper;
     galleryHelper: GalleryHelper;
     contactHelper: ContactHelper;
+    departmentalInformationHelper: DepartmentalInformationHelper;
     linkHelper: LinkHelper;
     featureHelper: FeatureHelper;
     contentModerationHelper: ContentModerationHelper;
@@ -48,6 +55,7 @@ type MyFixtures = {
     basePage: BasePage;
     contentNodePageRouter: ContentNodePageRouter;
     profileHelper: ProfileHelper;
+    researcherProfileHelper: ResearcherProfileHelper;
     homePage: HomePage;
     mediaHelper: MediaHelper;
 };
@@ -95,6 +103,8 @@ export const test = base.extend<MyFixtures>({
         freshDataForContent.Article.titleEdited = freshDataForContent.Article.titleEdited + ' - ' + uniqueId;
         freshDataForContent.Contact.title = freshDataForContent.Contact.title + ' - ' + uniqueId;
         freshDataForContent.Contact.titleEdited = freshDataForContent.Contact.titleEdited + ' - ' + uniqueId;
+        freshDataForContent.DepartmentalInformation.title = freshDataForContent.DepartmentalInformation.title + ' - ' + uniqueId;
+        freshDataForContent.DepartmentalInformation.titleEdited = freshDataForContent.DepartmentalInformation.titleEdited + ' - ' + uniqueId;
         freshDataForContent.Consultation.title = freshDataForContent.Consultation.title + ' - ' + uniqueId;
         freshDataForContent.Consultation.titleEdited = freshDataForContent.Consultation.titleEdited + ' - ' + uniqueId;
         freshDataForContent.Link.title = freshDataForContent.Link.title + ' - ' + uniqueId;
@@ -107,6 +117,12 @@ export const test = base.extend<MyFixtures>({
         freshDataForContent.Publication.titleEdited = freshDataForContent.Publication.titleEdited + ' - ' + uniqueId;
         freshDataForContent.Feature.title = freshDataForContent.Feature.title + ' - ' + uniqueId;
         freshDataForContent.Feature.titleEdited = freshDataForContent.Feature.titleEdited + ' - ' + uniqueId;
+        freshDataForContent.SecureMarket.title = freshDataForContent.SecureMarket.title + ' - ' + uniqueId;
+        freshDataForContent.SecureMarket.titleEdited = freshDataForContent.SecureMarket.titleEdited + ' - ' + uniqueId;
+        freshDataForContent.SecureStatistics.title = freshDataForContent.SecureStatistics.title + ' - ' + uniqueId;
+        freshDataForContent.SecureStatistics.titleEdited = freshDataForContent.SecureStatistics.titleEdited + ' - ' + uniqueId;
+        freshDataForContent.ResearcherProfile.surname = freshDataForContent.ResearcherProfile.surname + ' - ' + uniqueId;
+        freshDataForContent.ResearcherProfile.surnameEdited = freshDataForContent.ResearcherProfile.surnameEdited + ' - ' + uniqueId;
 
         await use(freshDataForContent);
     },
@@ -160,6 +176,14 @@ export const test = base.extend<MyFixtures>({
     {
         await use(new PublicationHelper(page, testSetUpData, testData));
     },
+    secureMarketHelper: async ({ page, testSetUpData, testData }, use) =>
+    {
+        await use(new SecureMarketHelper(page, testSetUpData, testData));
+    },
+    secureStatisticsHelper: async ({ page, testSetUpData, testData }, use) =>
+    {
+        await use(new SecureStatisticsHelper(page, testSetUpData, testData));
+    },
     consultationHelper: async ({ page, testSetUpData, testData }, use) =>
     {
         await use(new ConsultationHelper(page, testSetUpData, testData));
@@ -167,6 +191,10 @@ export const test = base.extend<MyFixtures>({
     contactHelper: async ({ page, testSetUpData, testData }, use) =>
     {
         await use(new ContactHelper(page, testSetUpData, testData));
+    },
+    departmentalInformationHelper: async ({ page, testSetUpData, testData }, use) =>
+    {
+        await use(new DepartmentalInformationHelper(page, testSetUpData, testData));
     },
     linkHelper: async ({ page, testSetUpData, testData }, use) =>
     {
@@ -191,6 +219,10 @@ export const test = base.extend<MyFixtures>({
     profileHelper: async ({ page, testSetUpData, testData }, use) =>
     {
         await use(new ProfileHelper(page, testSetUpData, testData));
+    },
+    researcherProfileHelper: async ({ page, testSetUpData, testData }, use) =>
+    {
+        await use(new ResearcherProfileHelper(page, testSetUpData, testData));
     },
     contentNodePageRouter: async ({ page, testSetUpData, testData }, use) =>
     {

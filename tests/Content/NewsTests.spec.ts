@@ -62,7 +62,8 @@ test.describe('News Author Tests', { tag: ['@regression', '@news', '@author'] },
 
       // edit news
       await newsHelper.editNews({
-        preview: true
+        preview: true,
+        dropoff: true
       });
 
       // searching as anon to ensure edited content is not viewable as draft
@@ -402,7 +403,8 @@ test.describe('News Supervisor Tests', { tag: ['@regression', '@news', '@supervi
 
     // edit news
     await newsHelper.editNews({
-      preview: true
+      preview: true,
+      dropoff: true
     });
 
     // moderating edited content to published

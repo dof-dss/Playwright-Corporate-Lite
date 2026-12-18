@@ -61,7 +61,8 @@ test.describe('Application Author Tests', { tag: ['@regression', '@application',
 
       // edit application
       await applicationHelper.editApplication({
-        preview: true
+        preview: true,
+        dropoff: true
       });
 
       // searching as anon to ensure edited content is not viewable as draft
@@ -400,7 +401,8 @@ test.describe('Application Supervisor Tests', { tag: ['@regression', '@applicati
 
     // edit application
     await applicationHelper.editApplication({
-      preview: true
+      preview: true,
+      dropoff: true
     });
 
     // moderating edited content to published

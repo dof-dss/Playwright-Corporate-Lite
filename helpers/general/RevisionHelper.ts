@@ -6,15 +6,18 @@ import { ApplicationComparePage } from '@poms/content-pages/Application/Applicat
 import { ArticleComparePage } from '@poms/content-pages/Article/ArticleComparePage';
 import { ConsultationComparePage } from '@poms/content-pages/Consultation/ConsultationComparePage';
 import { ContactComparePage } from '@poms/content-pages/Contact/ContactComparePage';
+import { DepartmentalInformationComparePage } from '@poms/content-pages/DepartmentalInformation/DepartmentalInformationComparePage';
 import { GalleryComparePage } from '@poms/content-pages/Gallery/GalleryComparePage';
 import { NewsComparePage } from '@poms/content-pages/News/NewsComparePage';
 import { PublicationComparePage } from '@poms/content-pages/Publication/PublicationComparePage';
 import { ProfileComparePage } from '@poms/content-pages/Profile/ProfileComparePage';
+import { ResearcherProfileComparePage } from '@poms/content-pages/ResearcherProfile/ResearcherProfileComparePage';
 import { DeleteRevisionsPage } from '@poms/base-pages/DeleteRevisionsPage';
 import { RevertRevisionsPage } from '@poms/base-pages/RevertRevisionsPage';
 import { VerificationHelper } from './VerificationHelper';
 import { LinkComparePage } from '@poms/content-pages/Link/LinkComparePage';
 import { PageComparePage } from '@poms/content-pages/Page/PageComparePage';
+import { SecureMarketsComparePage } from '@poms/content-pages/SecureMarket/SecureMarketsComparePage';
 
 export interface DeleteRevisionsOptions
 {
@@ -39,11 +42,14 @@ export class RevisionHelper
     readonly articleComparePage: ArticleComparePage;
     readonly consultationComparePage: ConsultationComparePage;
     readonly contactComparePage: ContactComparePage;
+    readonly departmentalInformationComparePage: DepartmentalInformationComparePage;
     readonly galleryComparePage: GalleryComparePage;
     readonly linkComparePage: LinkComparePage;
     readonly newsComparePage: NewsComparePage;
     readonly publicationComparePage: PublicationComparePage;
     readonly profileComparePage: ProfileComparePage;
+    readonly researcherProfileComparePage: ResearcherProfileComparePage;
+    readonly secureMarketsComparePage: SecureMarketsComparePage;
     readonly pageComparePage: PageComparePage;
     readonly deleteRevisionsPage: DeleteRevisionsPage;
     readonly revertRevisionsPage: RevertRevisionsPage;
@@ -63,11 +69,14 @@ export class RevisionHelper
         this.articleComparePage = new ArticleComparePage(page, this.testSetUpData, this.testdata);
         this.consultationComparePage = new ConsultationComparePage(page, this.testSetUpData, this.testdata);
         this.contactComparePage = new ContactComparePage(page, this.testSetUpData, this.testdata);
+        this.departmentalInformationComparePage = new DepartmentalInformationComparePage(page, this.testSetUpData, this.testdata);
         this.galleryComparePage = new GalleryComparePage(page, this.testSetUpData, this.testdata);
         this.linkComparePage = new LinkComparePage(page, this.testSetUpData, this.testdata);
         this.newsComparePage = new NewsComparePage(page, this.testSetUpData, this.testdata);
         this.publicationComparePage = new PublicationComparePage(page, this.testSetUpData, this.testdata);
         this.profileComparePage = new ProfileComparePage(page, this.testSetUpData, this.testdata);
+        this.researcherProfileComparePage = new ResearcherProfileComparePage(page, this.testSetUpData, this.testdata);
+        this.secureMarketsComparePage = new SecureMarketsComparePage(page, this.testSetUpData, this.testdata);
         this.pageComparePage = new PageComparePage(page, this.testSetUpData, this.testdata);
         this.deleteRevisionsPage = new DeleteRevisionsPage(page);
         this.revertRevisionsPage = new RevertRevisionsPage(page);
@@ -102,6 +111,10 @@ export class RevisionHelper
                 await this.contactComparePage.verifyCompareContact();
                 break;
             }
+            case this.testSetUpData.validContentTypeList.deptinfo: {
+                await this.departmentalInformationComparePage.verifyCompareDepartmentalInformation();
+                break;
+            }
             case this.testSetUpData.validContentTypeList.gallery: {
                 await this.galleryComparePage.verifyCompareGallery();
                 break;
@@ -122,8 +135,16 @@ export class RevisionHelper
                 await this.profileComparePage.verifyCompareProfile();
                 break;
             }
+            case this.testSetUpData.validContentTypeList.researcherProfile: {
+                await this.researcherProfileComparePage.verifyCompareResearcherProfile();
+                break;
+            }
             case this.testSetUpData.validContentTypeList.page: {
                 await this.pageComparePage.verifyComparePage();
+                break;
+            }
+            case this.testSetUpData.validContentTypeList.secureMarket: {
+               await this.secureMarketsComparePage.verifyCompareSecureMarket();
                 break;
             }
         }
@@ -279,6 +300,10 @@ export class RevisionHelper
                     this.testSetUpData.contentTitleforTest.contentTitle = this.testdata.Application.title;
                 }
                     break;
+                case this.testSetUpData.validContentTypeList.deptinfo: {
+                    this.testSetUpData.contentTitleforTest.contentTitle = this.testdata.DepartmentalInformation.title;
+                }
+                    break;
                 case this.testSetUpData.validContentTypeList.article: {
                     // reverting content tutle for test back to original revisions title
                     this.testSetUpData.contentTitleforTest.contentTitle = this.testdata.Article.title;
@@ -318,8 +343,16 @@ export class RevisionHelper
                     this.testSetUpData.contentTitleforTest.contentTitle = this.testdata.Profile.title;
                 }
                     break;
+                case this.testSetUpData.validContentTypeList.researcherProfile: {
+                    this.testSetUpData.contentTitleforTest.contentTitle = this.testdata.ResearcherProfile.surname;
+                }
+                    break;
                 case this.testSetUpData.validContentTypeList.page: {
                     this.testSetUpData.contentTitleforTest.contentTitle = this.testdata.Page.title;
+                }
+                    break;
+                case this.testSetUpData.validContentTypeList.secureMarket: {
+                    this.testSetUpData.contentTitleforTest.contentTitle = this.testdata.SecureMarket.title;
                 }
                     break;
             }

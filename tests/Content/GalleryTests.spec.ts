@@ -67,7 +67,8 @@ test.describe('Gallery Author Tests', { tag: ['@regression', '@gallery', '@autho
 
       // edit gallery
       await galleryHelper.editGallery({
-        preview: true
+        preview: true,
+        dropoff: true
       });
 
       // searching as anon to ensure edited content is not viewable as draft
@@ -384,7 +385,8 @@ test.describe('Gallery Supervisor Tests', { tag: ['@regression', '@gallery', '@s
 
     // edit gallery
     await galleryHelper.editGallery({
-      preview: true
+      preview: true,
+      dropoff: true
     });
 
     // moderating edited content to published

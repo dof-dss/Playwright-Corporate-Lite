@@ -101,8 +101,8 @@ export class UploadMedia
         this.addMediaAttachmentPublicationButton = page.locator('#edit-field-publication-files-open-button');
         this.editPageAddMediaAttachmentPublicationButton = page.locator('//input[contains(@id, "edit-field-publication-files-open-button")]');
 
-        this.addSecureMediaAttachmentPublicationButton = page.locator('#edit-field-publication-secure-files-open-button');
-        this.editPageAddSecureMediaAttachmentPublicationButton = page.locator('//input[contains(@id, "edit-field-publication-secure-files-open-button")]');
+        this.addSecureMediaAttachmentPublicationButton = page.locator('#edit-field-secure-attachment-open-button');
+        this.editPageAddSecureMediaAttachmentPublicationButton = page.locator('//input[contains(@id, "edit-field-secure-attachment-open-button")]');
 
         this.addMediaImageButton = page.locator('#edit-field-photo-open-button');
         this.editPageAddMediaImageButton = page.locator('//input[contains(@id, "edit-field-photo-open-button")]');
@@ -494,8 +494,8 @@ export class UploadMedia
     async verifySecureAttachmentUploaded()
     {
         await this.testSteps.LogInfo('Verifying Secure Attachement is uploaded');
-        await expect(this.page.locator('//input[contains(@id,"edit-field-publication-secure-files-selection-0-remove-button")]')).toBeVisible();
-        await expect(this.page.locator('//input[contains(@id,"edit-field-publication-secure-files-selection-0-remove-button")]')).toBeEnabled();
+        await expect(this.page.locator('//input[contains(@id,"edit-field-secure-attachment-selection-0-remove-button")]')).toBeVisible();
+        await expect(this.page.locator('//input[contains(@id,"edit-field-secure-attachment-selection-0-remove-button")]')).toBeEnabled();
     }
 
     //verify Image is uploaded 

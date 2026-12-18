@@ -21,6 +21,7 @@ export interface SaveOptions
 export interface EditSaveOptions
 {
     preview: boolean;
+    dropoff?: boolean;
 };
 
 export interface DeleteOptions
@@ -127,6 +128,15 @@ export class ApplicationHelper
         await this.moderationSideBar.openModerationSideBar();
         // click edit content
         await this.moderationSideBar.clickEditContentButton();
+
+        if (options.dropoff)
+        {
+            await this.createPage.clickPreviewButton();
+            await this.previewPage.performURLCheck();
+            await this.applicationNodePage.verifyApplication();
+            await this.previewPage.clickBackToContentEdittingButton();
+            await this.applicationEditPage.returnFromPreviewApplicationPageURLCheck();
+        }
 
         // complete application form using edit isolated test data 
         await this.applicationEditPage.editApplicationForm({

@@ -22,6 +22,7 @@ export interface SaveOptions
 export interface EditSaveOptions
 {
     preview: boolean;
+    dropoff?: boolean;
     existingRemoteDocumentName?: string;
 };
 
@@ -141,6 +142,15 @@ export class ConsultationHelper
         await this.moderationSideBar.openModerationSideBar();
         // click edit content
         await this.moderationSideBar.clickEditContentButton();
+
+        if (options.dropoff)
+        {
+            await this.createPage.clickPreviewButton();
+            await this.previewPage.performURLCheck();
+            await this.consultationNodePage.verifyConsultation({ preview: true });
+            await this.previewPage.clickBackToContentEdittingButton();
+            await this.consultationEditPage.returnFromPreviewConsultationPageURLCheck();
+        }
 
         // complete consultation form using edit isolated test data 
         await this.consultationEditPage.editConsultationForm({

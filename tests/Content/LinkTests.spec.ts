@@ -524,7 +524,7 @@ test.describe('Link Supervisor Tests', { tag: ['@regression', '@link', '@supervi
 
         // Verify the published edit as an anonymous user.
         await anonymousHelper.verifyLinkAsAnon({
-          edited: false,
+          edited: false
         });
 
 
@@ -540,7 +540,8 @@ test.describe('Link Supervisor Tests', { tag: ['@regression', '@link', '@supervi
 
         // edit link
         await linkHelper.editLink({
-          preview: true
+          preview: true,
+          dropoff: true
         });
         expect(testSetUpData.contentTitleforTest.contentTitle).toBe(testData.Link.titleEdited);
 

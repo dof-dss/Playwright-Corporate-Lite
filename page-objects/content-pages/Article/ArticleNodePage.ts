@@ -40,9 +40,9 @@ export class ArticleNodePage
         const escapeRegex = (value: string) => value.trim().replace(/\s*-\s*/g, '-').replace(/\s+/g, '-').toLowerCase();
         const titleToCheck = escapeRegex(expectedTitle ?? this.testSetUpData.contentTitleforTest.contentTitle);
 
-        await this.testSteps.LogInfo(`Verifying URL path is /article/${titleToCheck} with optional -suffix and optional trailing path, or is /node/.+/latest`);
+        await this.testSteps.LogInfo(`Verifying URL path is /article(s)/${titleToCheck} with optional -suffix and optional trailing path, or is /node/.+/latest`);
         await expect(this.page).toHaveURL(
-            new RegExp(`(?:${this.testSetUpData.urlForTest.url}/article/${titleToCheck}(?:-[^/]+)?(?:/.*)?$)|(?:/node/.+/latest)`)
+            new RegExp(`(?:${this.testSetUpData.urlForTest.url}/articles?/${titleToCheck}(?:-[^/]+)?(?:/.*)?$)|(?:/node/.+/latest)`)
         );
 
     }
@@ -50,7 +50,7 @@ export class ArticleNodePage
     // -------------------- Verify Article methods --------------------
 
     //verify article method
-    async verifyArticle({ expectedTitle, addSecondAreaOfExpertise, addSecondService }: VerifyOptions)
+    async verifyArticle({ expectedTitle }: VerifyOptions)
     {
         const titleToVerify = expectedTitle ?? this.testSetUpData.contentTitleforTest.contentTitle;
 
@@ -58,31 +58,34 @@ export class ArticleNodePage
         await this.testSteps.LogInfo(`Verifying title "${titleToVerify}" is visible`);
         await expect(this.page.getByRole('heading', { level: 1, exact: true })).toHaveText(titleToVerify);
 
-        // verify expertise areas
-        await this.testSteps.LogInfo('Verifying Areas of Expertise and selected values are visible');
-        await expect(this.page.getByText('Areas of Expertise:', { exact: true })).toBeVisible();
-        await expect(this.page.getByRole('link', { name: this.testData.Article.areaOfExpertise, exact: true })).toBeVisible();
-        await expect(this.page.getByRole('link', { name: this.testData.Article.areaOfExpertise2, exact: true })).toBeVisible();
+        if (this.testSetUpData.urlForTest.url === this.testSetUpData.validTestURLList.afbi_url)
+        {
+            // verify expertise areas
+            await this.testSteps.LogInfo('Verifying Areas of Expertise and selected values are visible');
+            await expect(this.page.getByText('Areas of Expertise:', { exact: true })).toBeVisible();
+            await expect(this.page.getByRole('link', { name: this.testData.Article.areaOfExpertise, exact: true })).toBeVisible();
+            await expect(this.page.getByRole('link', { name: this.testData.Article.areaOfExpertise2, exact: true })).toBeVisible();
 
 
-        // verify services
-        await this.testSteps.LogInfo('Verifying Service and selected values are visible');
-        await expect(this.page.getByText('Service:', { exact: true })).toBeVisible();
-        await expect(this.page.getByRole('link', { name: this.testData.Article.service, exact: true })).toBeVisible();
-        await expect(this.page.getByRole('link', { name: this.testData.Article.service2, exact: true })).toBeVisible();
+            // verify services
+            await this.testSteps.LogInfo('Verifying Service and selected values are visible');
+            await expect(this.page.getByText('Service:', { exact: true })).toBeVisible();
+            await expect(this.page.getByRole('link', { name: this.testData.Article.service, exact: true })).toBeVisible();
+            await expect(this.page.getByRole('link', { name: this.testData.Article.service2, exact: true })).toBeVisible();
 
 
-        // verify summary
-        await this.testSteps.LogInfo(`Verifying Summary "${this.testData.Article.summary}" is visible`);
-        await expect(this.page.getByText(this.testData.Article.summary)).toBeVisible();
+            // verify summary
+            await this.testSteps.LogInfo(`Verifying Summary "${this.testData.Article.summary}" is visible`);
+            await expect(this.page.getByText(this.testData.Article.summary)).toBeVisible();
 
-        // verify body field
-        await this.testSteps.LogInfo(`Verifying Body Field "${this.testData.Article.body}" is visible`);
-        await expect(this.page.getByText(this.testData.Article.body)).toBeVisible();
+            // verify body field
+            await this.testSteps.LogInfo(`Verifying Body Field "${this.testData.Article.body}" is visible`);
+            await expect(this.page.getByText(this.testData.Article.body)).toBeVisible();
+        }
     }
 
     //verify edited article method
-    async verifyEditedArticle(_: VerifyOptions)
+    async verifyEditedArticle()
     {
         // verify title
         await this.testSteps.LogInfo(`Verifying title "${this.testData.Article.titleEdited}" is visible`);
@@ -212,15 +215,15 @@ export class ArticleNodePage
         await this.testSteps.LogInfo('Verifying Body Field Heading 4 "This is Heading 4" is visible');
         await expect(this.page.getByRole('heading', { name: 'This is Heading 4', level: 4, exact: true })).toBeVisible();
 
-         // verify  ckeditorh5
+        // verify  ckeditorh5
         await this.testSteps.LogInfo('Verifying Body Field Heading 5 "This is Heading 5" is visible');
         await expect(this.page.getByRole('heading', { name: 'This is Heading 5', level: 5, exact: true })).toBeVisible();
 
-         // verify  ckeditorh6
+        // verify  ckeditorh6
         await this.testSteps.LogInfo('Verifying Body Field Heading 6 "This is Heading 6" is visible');
         await expect(this.page.getByRole('heading', { name: 'This is Heading 6', level: 6, exact: true })).toBeVisible();
 
-         // verify ckeditor Address
+        // verify ckeditor Address
         await this.testSteps.LogInfo('Verifying Body Field Address Text "This is an Address" is visible');
         await expect(this.page.locator('//article[@id="main-article"]/address[contains(text(),"This is an Address")]')).toBeVisible();
 

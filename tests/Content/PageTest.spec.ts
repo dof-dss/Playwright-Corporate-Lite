@@ -62,7 +62,8 @@ test.describe('Page Author Tests', { tag: ['@regression', '@page', '@author'] },
 
       // edit Page
       await pageHelper.editPage({
-        preview: true
+        preview: true,
+        dropoff: true
       });
 
       // searching as anon to ensure edited content is not viewable as draft
@@ -401,7 +402,8 @@ test.describe('Page Supervisor Tests', { tag: ['@regression', '@page', '@supervi
 
     // edit Page
     await pageHelper.editPage({
-      preview: true
+      preview: true,
+      dropoff: true
     });
 
     // moderating edited content to published
