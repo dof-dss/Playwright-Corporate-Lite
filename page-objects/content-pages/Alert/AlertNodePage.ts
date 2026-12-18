@@ -55,9 +55,9 @@ export class AlertNodePage
         // white space it will just remove surrounding white space and converts all characters to lower case.
         const escapeRegex = (value: string) => value.trim().replace(/\s*-\s*/g, '-').replace(/\s+/g, '-').toLowerCase();
 
-        await this.testSteps.LogInfo(`Verifying URL path is /alert/${escapeRegex(this.testSetUpData.contentTitleforTest.contentTitle)} with optional -suffix and optional trailing path, or is /node/.+`);
+        await this.testSteps.LogInfo(`Verifying URL path is /alerts/${escapeRegex(this.testSetUpData.contentTitleforTest.contentTitle)} with optional -suffix and optional trailing path, or is /node/.+`);
         await expect(this.page).toHaveURL(
-            new RegExp(`(?:${this.testSetUpData.urlForTest.url}/alert/${escapeRegex(this.testSetUpData.contentTitleforTest.contentTitle)}(?:-[^/]+)?(?:/.*)?$)|(?:/node/.+)`)
+            new RegExp(`(?:${this.testSetUpData.urlForTest.url}/alerts/${escapeRegex(this.testSetUpData.contentTitleforTest.contentTitle)}(?:-[^/]+)?(?:/.*)?$)|(?:/node/.+)`)
         );
     }
 
